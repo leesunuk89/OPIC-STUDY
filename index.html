@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>OPIc Script Studio — 내 스크립트 암기 &amp; 스피킹 피드백</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --dark: #0f172a;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .stat-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-soft);
+      color: #115e59;
+      border: 1px solid #99f6e4;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      min-height: 36px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover { background: #be123c; }
+    .btn-outline { background: #fff; border-color: var(--border); color: #334155; }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-soft-indigo { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft-indigo:hover { background: #e0e7ff; }
+    .btn-soft-teal { background: var(--teal-soft); color: #0f766e; border-color: #99f6e4; }
+    .btn-icon {
+      padding: 8px;
+      min-width: 36px;
+      min-height: 36px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:hover { background: var(--surface-soft); color: var(--text); }
+    .btn-icon.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+
+    /* Layout */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .stat-pill { display: inline-flex; }
+      .main-container { padding: 22px 24px; }
+    }
+    @media (min-width: 960px) {
+      .grid-layout { grid-template-columns: 340px 1fr; gap: 20px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Sidebar */
+    .sidebar { overflow: hidden; }
+    .sidebar-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .search-wrap { position: relative; }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .search-input { padding-left: 32px; font-size: 12px; }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topic-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .topic-pill.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .script-list {
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    @media (min-width: 960px) {
+      .script-list { max-height: 640px; }
+    }
+    .script-item {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 13px 14px;
+      display: block;
+      transition: background 0.15s ease;
+    }
+    .script-item:hover { background: #f8fafc; }
+    .script-item.active {
+      background: #eef2ff;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .badge-todo { background: #f1f5f9; color: #64748b; }
+    .badge-learning { background: var(--amber-soft); color: #b45309; }
+    .badge-mastered { background: var(--emerald-soft); color: #047857; }
+    .badge-cat { background: var(--primary-soft); color: var(--primary); font-size: 11px; }
+    .item-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Studio */
+    .studio-card { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .studio-card { padding: 24px; } }
+
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .studio-title { margin: 4px 0 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+    .studio-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Question Banner */
+    .question-banner {
+      background: var(--dark);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .question-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .q-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #a5b4fc; }
+    .q-text { margin: 4px 0 0; font-size: 13px; font-weight: 500; line-height: 1.55; }
+
+    /* 4 Modes */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 640px) { .mode-grid { grid-template-columns: repeat(4, 1fr); } }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { background: #f8fafc; }
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.22);
+    }
+    .mode-step { font-size: 10px; opacity: 0.78; margin-bottom: 2px; }
+
+    .sub-toolbar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ratio-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .ratio-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Script Display */
+    .script-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .script-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .guide-text { font-size: 12px; font-weight: 600; color: var(--primary); }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+    .english-display {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #1e293b;
+      word-break: break-word;
+    }
+    @media (min-width: 640px) { .english-display { font-size: 17px; } }
+    .sent-span { cursor: pointer; border-radius: 4px; padding: 1px 2px; transition: background 0.15s; }
+    .sent-span:hover { background: var(--primary-soft); }
+    .sentence-active { background: #fef3c7 !important; }
+
+    .blank-chip {
+      display: inline-block;
+      min-width: 50px;
+      padding: 0 7px;
+      margin: 0 2px;
+      border-bottom: 2px dashed var(--primary);
+      background: var(--primary-soft);
+      color: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .blank-chip.revealed {
+      color: var(--primary-hover);
+      background: #e0e7ff;
+      border-bottom-style: solid;
+      font-weight: 600;
+    }
+    .hint-word { cursor: pointer; border-radius: 4px; padding: 0 2px; }
+    .hint-word:hover { background: var(--surface-soft); }
+    .hint-word.revealed { color: #0f766e; background: #ccfbf1; font-weight: 600; }
+
+    .cue-box {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .cue-label { font-size: 11px; font-weight: 700; color: #94a3b8; margin-bottom: 4px; }
+    .cue-text { margin: 0; font-size: 13px; color: #475569; white-space: pre-wrap; line-height: 1.6; }
+
+    .vocab-box {
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .vocab-label { font-size: 11px; font-weight: 700; color: #0f766e; margin-bottom: 6px; }
+    .vocab-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #134e4a;
+      line-height: 1.65;
+    }
+
+    /* Recording & Feedback */
+    .feedback-studio {
+      border: 1px solid #c7d2fe;
+      background: #f5f7ff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .fs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fs-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .fs-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #ffe4e6;
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .timer-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .pulse-ring { animation: pulseRing 1.5s infinite; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+
+    .report-panel {
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .metric-card {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+    .metric-label { font-size: 11px; color: var(--text-muted); }
+    .metric-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .missed-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .missed-tag {
+      background: var(--rose-soft);
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tips-box {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .tips-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: #78350f; line-height: 1.6; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-sm { max-width: 360px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 540px) { .form-grid-2 { grid-template-columns: 1fr 2fr; } }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>
+        </div>
+        <div style="min-width:0;">
+          <h1 class="brand-title">OPIc Script Studio</h1>
+          <p class="brand-sub">오프라인·모바일 로컬 실행 지원 · 내 스크립트 14종 탑재</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="stat-pill">
+          <span id="masteredStatsText">0 / 14 암기 완료</span>
+        </div>
+        <button id="downloadAppBtn" type="button" class="btn btn-outline" title="오프라인 HTML 파일로 폰에 저장">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>폰에 저장</span>
+        </button>
+        <button id="openNewScriptModalBtn" type="button" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+          <span>새 질문</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <div class="grid-layout">
+
+      <!-- Left Sidebar -->
+      <aside class="card sidebar">
+        <div class="sidebar-head">
+          <div class="sidebar-title-row">
+            <h2 class="sidebar-title">주제별 질문 · 스크립트</h2>
+            <span id="scriptCountBadge" style="font-size:12px;font-weight:600;color:#475569;">0개</span>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchScriptInput" type="text" class="input search-input" placeholder="질문, 제목 또는 주제 검색..." />
+          </div>
+          <div id="topicFilterContainer" class="topic-pills"></div>
+        </div>
+        <div id="scriptListContainer" class="script-list"></div>
+      </aside>
+
+      <!-- Right Studio -->
+      <section>
+        <div id="emptyStateBox" class="card hidden" style="padding:40px;text-align:center;">
+          <p style="font-size:14px;font-weight:600;margin:0 0 6px;">등록된 질문·스크립트가 없습니다.</p>
+          <p style="font-size:12px;color:var(--text-muted);margin:0;">우측 상단의 '새 질문' 버튼을 눌러 추가해 보세요.</p>
+        </div>
+
+        <div id="studioCard" class="card studio-card">
+          <!-- Top Meta -->
+          <div class="studio-top">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span id="activeCategoryBadge" class="badge badge-cat">주제</span>
+                <span id="activeWordCount" style="font-size:11px;color:#94a3b8;font-weight:600;">0 words</span>
+              </div>
+              <h2 id="activeScriptTitle" class="studio-title">스크립트 제목</h2>
+            </div>
+
+            <div class="studio-controls">
+              <select id="statusSelect" aria-label="암기 상태" class="select" style="width:auto;padding:6px 10px;font-size:12px;font-weight:600;">
+                <option value="todo">미암기</option>
+                <option value="learning">연습중</option>
+                <option value="mastered">암기완료</option>
+              </select>
+              <button id="editScriptBtn" type="button" title="수정" class="btn-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+              <button id="deleteScriptBtn" type="button" title="삭제" class="btn-icon danger">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="question-banner">
+            <div style="min-width:0;flex:1;">
+              <div class="q-label">OPIc Question Prompt</div>
+              <p id="activeQuestionText" class="q-text"></p>
+            </div>
+            <button id="playQuestionPromptBtn" type="button" class="btn btn-primary" style="flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>질문 듣기</span>
+            </button>
+          </div>
+
+          <!-- 4-Stage Mode Buttons -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="mode-grid">
+              <button type="button" data-mode="read" class="mode-btn">
+                <div class="mode-step">STEP 1</div>
+                <div>전체 읽기·듣기</div>
+              </button>
+              <button type="button" data-mode="blank" class="mode-btn">
+                <div class="mode-step">STEP 2</div>
+                <div>빈칸 채우기</div>
+              </button>
+              <button type="button" data-mode="firstLetter" class="mode-btn">
+                <div class="mode-step">STEP 3</div>
+                <div>첫 글자 힌트</div>
+              </button>
+              <button type="button" data-mode="blind" class="mode-btn">
+                <div class="mode-step">STEP 4</div>
+                <div>백지 실전 인출</div>
+              </button>
+            </div>
+
+            <div class="sub-toolbar">
+              <div class="toolbar-group">
+                <button id="playAllAudioBtn" type="button" class="btn btn-dark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span id="playAllAudioLabel">전체 듣기</span>
+                </button>
+                <select id="ttsSpeedSelect" aria-label="재생 속도" class="select" style="width:auto;padding:6px 10px;font-size:12px;">
+                  <option value="0.8">0.8x 천천히</option>
+                  <option value="0.9">0.9x 약간 천천히</option>
+                  <option value="1.0" selected>1.0x 보통</option>
+                  <option value="1.15">1.15x 빠르게</option>
+                </select>
+              </div>
+
+              <div id="blankControls" class="toolbar-group hidden">
+                <span style="font-size:12px;color:#475569;font-weight:600;">빈칸:</span>
+                <button type="button" data-ratio="0.3" class="ratio-btn">30%</button>
+                <button type="button" data-ratio="0.5" class="ratio-btn">50%</button>
+                <button type="button" data-ratio="0.75" class="ratio-btn">75%</button>
+                <button id="reshuffleBlanksBtn" type="button" class="btn btn-soft-indigo" style="padding:4px 9px;min-height:28px;">다시 섞기</button>
+              </div>
+
+              <div id="revealAllWrap" class="toolbar-group hidden">
+                <button id="revealAllBtn" type="button" class="btn btn-soft-teal" style="padding:5px 10px;min-height:28px;">정답 모두 보기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Script Display -->
+          <div class="script-box">
+            <div class="script-box-head">
+              <span id="modeGuideText" class="guide-text">문장을 클릭하면 해당 문장만 바로 들을 수 있습니다.</span>
+              <button id="toggleKoreanBtn" type="button" class="link-btn">키워드·표현 숨기기</button>
+            </div>
+
+            <div id="englishScriptDisplay" class="english-display"></div>
+
+            <div id="blindRecallBox" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="background:var(--amber-soft);border:1px solid #fde68a;border-radius:10px;padding:12px;font-size:12px;font-weight:600;color:#78350f;">
+                영문 스크립트가 가려졌습니다. 아래 키워드와 표현만 보고 녹음 스튜디오에서 직접 말해보세요!
+              </div>
+              <button id="peekOriginalBtn" type="button" class="btn btn-outline" style="width:100%;">원본 영어 스크립트 잠깐 확인하기</button>
+              <div id="peekOriginalBox" class="hidden" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:14px;line-height:1.7;"></div>
+            </div>
+
+            <!-- Korean Cue -->
+            <div id="koreanMeaningBox" class="cue-box">
+              <div class="cue-label">핵심 요약 / 암기 힌트</div>
+              <p id="activeKoreanText" class="cue-text"></p>
+            </div>
+
+            <!-- Vocabulary & Grammar Notes from User's Sheets -->
+            <div id="vocabNotesBox" class="vocab-box">
+              <div class="vocab-label">핵심 어휘 · 문법 포인트</div>
+              <ul id="activeVocabList" class="vocab-list"></ul>
+            </div>
+          </div>
+
+          <!-- Recording & Speaking Feedback Studio -->
+          <div class="feedback-studio">
+            <div class="fs-head">
+              <div class="fs-title-wrap">
+                <div class="fs-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </div>
+                <div>
+                  <h3 style="margin:0;font-size:14px;font-weight:700;">내 답변 녹음 &amp; 스피킹 피드백</h3>
+                  <p style="margin:0;font-size:11px;color:var(--text-muted);">녹음 재생 및 말한 내용 분석으로 누락 단어와 속도를 점검합니다.</p>
+                </div>
+              </div>
+              <div id="recallTimerDisplay" class="timer-num">00:00</div>
+            </div>
+
+            <div class="toolbar-group">
+              <button id="recallRecordBtn" type="button" class="btn btn-rose">
+                <span id="recallRecordDot" style="width:8px;height:8px;border-radius:50%;background:#fff;"></span>
+                <span id="recallRecordLabel">답변 녹음 시작</span>
+              </button>
+              <button id="recallTimerBtn" type="button" class="btn btn-outline">타이머만 시작</button>
+              <audio id="recallAudioPlayer" controls class="hidden" style="height:36px;max-width:100%;"></audio>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <label for="spokenTranscriptInput" style="font-size:12px;font-weight:700;color:#334155;">내가 말한 답변 (음성인식 자동 입력 / 직접 입력 가능)</label>
+                <span id="sttSupportBadge" style="font-size:11px;color:var(--text-muted);"></span>
+              </div>
+              <textarea id="spokenTranscriptInput" rows="3" class="textarea" placeholder="녹음 중 영어로 말하면 자동으로 입력됩니다. 로컬 파일(file://) 환경 등에서 마이크가 제한될 때는 말한 문장을 직접 입력해도 피드백을 받을 수 있습니다."></textarea>
+              <div style="display:flex;justify-content:flex-end;">
+                <button id="analyzeFeedbackBtn" type="button" class="btn btn-primary">내 답변 피드백 받기</button>
+              </div>
+            </div>
+
+            <!-- Report Panel -->
+            <div id="feedbackReportPanel" class="report-panel hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #f1f5f9;">
+                <span style="font-size:12px;font-weight:700;color:var(--primary);">스피킹 분석 리포트</span>
+                <span id="fbOverallBadge" class="badge badge-mastered">양호</span>
+              </div>
+              <div class="metrics-grid">
+                <div class="metric-card">
+                  <div class="metric-label">일치율</div>
+                  <div id="fbMatchRate" class="metric-val" style="color:var(--primary);">0%</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">말한 단어</div>
+                  <div id="fbWordCount" class="metric-val">0</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">속도 / 필러</div>
+                  <div id="fbWpmOrFiller" class="metric-val" style="color:var(--teal);">-</div>
+                </div>
+              </div>
+              <div id="fbMissedBox">
+                <div style="font-size:12px;font-weight:700;margin-bottom:6px;">빠진 핵심 단어</div>
+                <div id="fbMissedTags" class="missed-tags"></div>
+              </div>
+              <div class="tips-box">
+                <div style="font-size:12px;font-weight:700;color:#78350f;">맞춤 피드백 코멘트</div>
+                <ul id="fbTipsList"></ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div id="scriptModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="modalTitle" style="margin:0;font-size:16px;font-weight:700;">주제별 질문 &amp; 스크립트 만들기</h3>
+        <button id="closeModalBtn" type="button" class="btn-icon" aria-label="닫기">✕</button>
+      </div>
+      <form id="scriptForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-grid-2">
+          <div>
+            <label for="inputCategory" class="field-label">주제 *</label>
+            <input id="inputCategory" list="topicSuggestions" type="text" required class="input" placeholder="예: 주거/집" />
+            <datalist id="topicSuggestions">
+              <option value="주거/집"></option>
+              <option value="공원가기"></option>
+              <option value="영화"></option>
+              <option value="음악"></option>
+              <option value="자기소개"></option>
+              <option value="여행"></option>
+              <option value="돌발/해프닝"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="inputTitle" class="field-label">제목 *</label>
+            <input id="inputTitle" type="text" required class="input" placeholder="예: 내가 좋아하는 방 묘사" />
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <label for="inputQuestion" class="field-label" style="margin:0;">주제별 영어 질문</label>
+            <button id="generateTopicQuestionBtn" type="button" class="link-btn" style="color:var(--primary);">주제 맞춤 질문 자동 생성</button>
+          </div>
+          <textarea id="inputQuestion" rows="2" class="textarea" placeholder="질문을 입력하거나 자동 생성 버튼을 눌러주세요."></textarea>
+        </div>
+
+        <div>
+          <label for="inputEnglish" class="field-label">영어 스크립트 *</label>
+          <textarea id="inputEnglish" rows="5" required class="textarea" placeholder="암기할 영어 스크립트를 입력하세요..."></textarea>
+        </div>
+
+        <div>
+          <label for="inputKorean" class="field-label">핵심 요약 / 한글 힌트</label>
+          <textarea id="inputKorean" rows="2" class="textarea" placeholder="백지 인출 시 참고할 요약이나 키워드를 적어주세요."></textarea>
+        </div>
+
+        <div>
+          <label for="inputVocab" class="field-label">핵심 어휘 · 문법 (줄바꿈으로 구분)</label>
+          <textarea id="inputVocab" rows="2" class="textarea" placeholder="예: spacious : 널찍한&#10;unwind : 긴장을 풀다"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button id="cancelModalBtn" type="button" class="btn btn-outline">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <h3 style="margin:0;font-size:16px;font-weight:700;">이 항목을 삭제할까요?</h3>
+      <p style="margin:0;font-size:12px;color:var(--text-muted);">삭제한 스크립트는 복구할 수 없습니다.</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="cancelDeleteBtn" type="button" class="btn btn-outline">취소</button>
+        <button id="confirmDeleteBtn" type="button" class="btn btn-rose">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span id="toastMessage">알림</span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. USER'S UPLOADED OPIC SCRIPTS (14 ITEMS)
+    // ==========================================
+    const TOPIC_QUESTION_TEMPLATES = {
+      "주거/집": [
+        "Tell me about your favorite room in your house. What makes you like that room the most?",
+        "Compare your homes now and in the past. How have they changed?"
+      ],
+      "공원가기": [
+        "Tell me one of the parks that you often go to. Where is it located and why do you like it?",
+        "When was the last time you went to a park? What did you do there?"
+      ],
+      "영화": [
+        "What kind of movies do you like to watch the most? Why do you like it?",
+        "Can you describe the most recent time you went to the movies?"
+      ],
+      "음악": [
+        "What kind of music do you listen to? Do you have any favorite musician?",
+        "When do you usually listen to music? Tell me everything about the way you listen to music."
+      ],
+      "자기소개": [
+        "Let's start the interview now. Tell me a little bit about yourself."
+      ]
+    };
+
+    const DEFAULT_SCRIPTS = [
+      {
+        id: "u1",
+        category: "주거/집",
+        title: "나의 집 묘사 (가장 좋아하는 방) - 내부묘사",
+        question: "I'd like to know about your favorite place in your house. Why do you like it? Tell me in detail. / Tell me about your favorite room in your house. What is in there?",
+        en: "My home has three rooms, and the place I like most is the living room. I keep many hobby items there, like books and board games. After a stressful day at work, I always go to the living room to relax. I usually sit on the couch, watch TV, or enjoy some quiet time. Staying there helps me calm down, so there is no place better than home.",
+        ko: "집에 방 3개, 가장 좋아하는 곳은 거실. 책과 보드게임 등 취미 물품 보관. 퇴근 후 거실에서 휴식하며 소파에 앉아 TV 시청 및 조용한 시간. 집보다 좋은 곳은 없음.",
+        vocab: [
+          "spacious : 널찍한 (=roomy)",
+          "honestly : 1. 솔직히 2. 정말로 3. 정말, 참으로",
+          "as much ~ as possible : 가능한 한 ~하게",
+          "be related to : ~와 관련된 (things [that are] related to my hobbies)",
+          "make + 목적어 + 명사/형용사/동사원형 (사역동사)"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u2",
+        category: "주거/집",
+        title: "거주지 - 집에서 하는 일과 / 집안일 [루틴]",
+        question: "I'd like to know what you typically do on weekdays and weekends at home. Do you have any specific routine that you follow when you spend time at home?",
+        en: "On weekdays, I usually spend time at home after work. I like watching TV or reading a book on the couch. On weekends, I try to clean the house regularly. First, I open the windows, do the laundry, and clean the bathroom. I also take out the garbage once a week and fold clothes when they're dry. These are my routines at home.",
+        ko: "평일 퇴근 후 집에서 TV·독서. 주말에는 정기적으로 집 청소(창문 열기 -> 빨래 -> 화장실 청소). 주 1회 쓰레기 버리기 및 마른 빨래 개기.",
+        vocab: [
+          "These are the steps I follow to stay healthy. / That's the method I use to save money.",
+          "typically : 보통은, 일반적으로, 대체로 | specific : 구체적인, 명확한",
+          "keep + 목적어 + 형용사 : ~를 ~한 상태로 유지하다",
+          "spend + 시간/돈 + on / (doing) something",
+          "follow rules / instructions / someone's advice / a routine / your heart"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u3",
+        category: "주거/집",
+        title: "어렸을 때 집과 지금 집 비교 - 외부(동네)묘사",
+        question: "Compare your homes now and in the past. How have they changed? What is the biggest difference? Please tell me all the differences you notice.",
+        en: "When I was a kid, I lived in a low-rise apartment. There were no parks nearby, so I usually played in the parking lot with my friends. But now, I live in a high-rise apartment on the 12th floor. There are many nice parks around my apartment, so I often take a walk there. My current neighborhood is much more convenient, and I really like living here.",
+        ko: "어릴 땐 저층 아파트, 근처 공원 없어 주차장에서 친구들과 놂. 현재는 12층 고층 아파트, 주변 공원이 많아 자주 산책. 지금 동네가 훨씬 편리하고 만족스러움.",
+        vocab: [
+          "That's what my daily routine / weekend / life in the countryside looks like.",
+          "what ~ are like : ~가 어떤지 | live in + 장소 : ~에 살다",
+          "used to + 동사원형 : 예전에는 ~했었다",
+          "facilities : 1. 시설, 설비 2. 편의 시설 3. 기관/센터",
+          "pleasant : 기분 좋은, 유쾌한, 쾌적한"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u4",
+        category: "주거/집",
+        title: "집에 준 변화 (집 꾸미기)",
+        question: "Tell me about the last time you decorated your house. When was it? What did you do? Did you buy anything special to decorate your house?",
+        en: "I remember decorating my apartment for Christmas recently. My wife and I set up a Christmas tree in our living room. We put pretty lights and small decorations on the tree. After we finished, the living room felt very warm and cozy. We took some nice pictures together, and I still remember that happy moment.",
+        ko: "최근 크리스마스를 맞아 아내와 거실에 트리 설치. 예쁜 조명과 작은 장식 달기. 끝난 후 거실이 따뜻하고 아늑해졌고 함께 사진도 찍으며 행복한 추억을 남김.",
+        vocab: [
+          "redid (redo의 과거) : 다시 하다 | brand new : 완전 새 것인",
+          "rearrange : 재배열하다, 바꾸다 | definitely : 분명히, 확실히",
+          "remember + to 동사 (앞으로 할 일) / ~ing (과거에 한 일)",
+          "worth + 명사/동명사 : ~의 가치가 있다"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u5",
+        category: "주거/집",
+        title: "집 주변 묘사 (동네 묘사)",
+        question: "Describe your neighborhood. Where do you live? How long have you been living there? Do you like your place? Why or why not?",
+        en: "My neighborhood is very green and peaceful because there are many parks around. It is very easy to find a nice park near my house. Best of all, the whole neighborhood is connected by these parks and walking trails. Along the trail, there are pretty flowers, trees, and a small stream in the middle. There are also many benches, so I can rest anytime and enjoy living here.",
+        ko: "주변에 공원이 많아 푸르고 평화로운 동네. 가장 좋은 점은 동네 전체가 공원과 산책로로 연결되어 있음. 산책로 따라 꽃·나무·작은 시냇물과 벤치가 많아 언제든 휴식 가능.",
+        vocab: [
+          "감각동사(feel, look, sound, seem) + 형용사",
+          "love + 동명사 : 감정을 담은 표현에서 흔히 쓰임",
+          "balanced : 균형 잡힌 | welcoming : 환영하는, 따뜻하게 맞이하는",
+          "from up there : 저 위에서부터 | lively : 활기찬, 생기 넘치는"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u6",
+        category: "공원가기",
+        title: "공원가기 - 본인이 자주 가는 공원",
+        question: "You indicated in the survey that you like to go to parks. Tell me one of the parks that you often go to. Where is it located and why do you like to go there?",
+        en: "There are tons of parks in my neighborhood. So, it's very easy to find one. I usually go to the park near my house because it's connected to the whole neighborhood. Along the trail, there are flowers and trees and a small stream through the middle. There are also benches here and there. So, I can sit down and rest whenever I want.",
+        ko: "동네에 공원이 아주 많아 찾기 쉬움. 집 근처 공원은 동네 전체와 연결되어 자주 감. 산책로에 꽃, 나무, 시냇물이 있고 곳곳에 벤치가 있어 원할 때마다 쉬기 좋음.",
+        vocab: [
+          "unwind : (사람이) 긴장을 풀다, 마음을 편하게 먹다, 쉬다"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u7",
+        category: "공원가기",
+        title: "공원가기 - 최근 공원에 가서 한 일 묘사",
+        question: "When was the last time you went to a park? Who did you go with? What did you do there? Did something special happen while you were there?",
+        en: "A few days ago, I went to the park near my house by myself. I wanted to get some exercise and enjoy the fresh air. I walked around the park and admired the trees and seasonal flowers. Then, I sat on a bench for a while and enjoyed the breeze. Nothing special happened, but it was peaceful and relaxing.",
+        ko: "며칠 전 혼자 집 근처 공원에 감. 운동과 신선한 공기를 마시며 나무와 계절 꽃 구경. 벤치에 앉아 산들바람을 즐김. 별일은 없었지만 평화롭고 편안한 시간.",
+        vocab: [
+          "by myself : 혼자 | admire : 감탄하다, 감상하다",
+          "for a while (잠시) / for a second / for a moment / for a long time",
+          "breeze : 산들바람 | Nothing special happened : 별일 없었다",
+          "feel refreshed : 상쾌함을 느끼다 (*feel + 형용사)"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u8",
+        category: "영화",
+        title: "좋아하는 영화 장르, 영화배우 묘사, 이유",
+        question: "You indicated in the survey that you like to watch movies. What kind of movies do you like to watch the most? Why do you like it? Tell me in detail.",
+        en: "I'm not very picky about movies and enjoy many different genres. But, out of all the genres, my all-time favorite is comedy. Especially, I really love movies with Jim Carrey. They're so funny that they always crack me up. Also, the storylines are very simple, easy to follow, and not violent. That is why anyone can watch and enjoy his movies. And I hope he continues to become even more popular around the world.",
+        ko: "장르를 가리지 않지만 최고 애정 장르는 코미디. 특히 짐 캐리 영화를 좋아함. 배꼽 빠지게 웃기고 스토리가 단순·이해하기 쉬우며 폭력적이지 않아 누구나 즐길 수 있음.",
+        vocab: [
+          "hilarious : 아주 우스운 | crack me up : 웃겨 죽겠다",
+          "all-time favorite : 지금까지 중 가장 좋아하는 | twist : 반전",
+          "so ~ that ~ : 너무 ~해서 ~하다 | easy to + 동사 : ~하기 쉬운",
+          "cruel : 잔혹한, 무자비한 | violent : 폭력적 | Especially [이-스페-셜-리]"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u9",
+        category: "영화",
+        title: "최근에 영화 보러 가서 전후에 한 일들 묘사",
+        question: "Can you describe the most recent time you went to the movies? What did you do before, during, and after watching it? Who did you go with?",
+        en: "A few weeks ago, I went to a movie theater near my house with my wife. The theater was clean and had great facilities, so I really liked it. I went to see a movie called 'The Marvels.' Before the movie, I did some shopping and had lunch together. After the movie, we went to a nice pub and had a few drinks. It was a great day, and I really enjoyed spending time with my wife.",
+        ko: "몇 주 전 아내와 집 근처 영화관(깨끗하고 시설 좋음)에 감. '더 마블스' 관람. 영화 전 쇼핑과 점심 식사, 영화 후 펍에서 가볍게 한잔. 아내와 보낸 즐거운 하루.",
+        vocab: [
+          "typical : 1. 전형적인, 대표적인 2. 보통의, 일반적인 3. 늘하는 식의"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u10",
+        category: "영화",
+        title: "가장 기억에 남는 최근 영화 묘사 (트루먼 쇼)",
+        question: "Do you have a TV show or movie that was especially unforgettable in your memory? What kind of movie was it and why is it still fresh in your memory?",
+        en: "These days, I rarely go to movie theaters because I watch movies on Netflix at home. So today, I want to talk about my all-time favorite movie, 'The Truman Show.' It is about a man whose whole life is a fake TV show. When I watched it as a kid, the story was very shocking to me. Even now, I sometimes wonder if my life is like 'The Truman Show.' It is still fresh in my memory, and it is the best movie ever.",
+        ko: "요즘은 집에서 넷플릭스로 봐서 영화관에 잘 안 감. 인생 영화는 '트루먼 쇼'(한 남자의 삶 전체가 가짜 TV 쇼인 내용). 어릴 때 보고 큰 충격을 받았고 지금도 내 삶이 그런지 가끔 생각함.",
+        vocab: [
+          "intense : 1. 극심한, 강렬한 2. 치열한 3. 열정적인, 진지한",
+          "emotional : 1. 정서의, 감정의 2. 감정을 자극하는 3. 감정적인"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u11",
+        category: "음악",
+        title: "좋아하는 음악 장르, 좋아하는 가수 - IU",
+        question: "You indicated in the survey that you enjoy listening to music. What kind of music do you listen to? Do you have any favorite musician or composer?",
+        en: "I'm not very picky about music and enjoy many different genres. But out of all singers, my absolute favorite is IU. She is well-known in Korea and has released many hit songs. One of my all-time favorites is 'Good Day', which has an upbeat tempo and cheerful mood. I really like her unique voice and singing style. And I hope she continues to become even more popular around the world.",
+        ko: "음악 장르를 크게 가리지 않지만 가장 좋아하는 가수는 아이유(IU). 히트곡이 많고 최애곡은 경쾌한 템포의 '좋은 날'. 독특한 음색과 창법을 좋아하며 세계적으로 더 유명해지길 바람.",
+        vocab: [
+          "indicate that ~ : ~라고 밝히다, 언급하다",
+          "genre [장르] : 장르, 유형, 형식",
+          "picky : 까다로운, 지나치게 꼼꼼한"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u12",
+        category: "음악",
+        title: "음악에 처음 관심을 갖게 된 계기, 취향 변화",
+        question: "Can you tell me how you got interested in listening to music? Tell me how you first became interested in music and how your taste has changed since you were little.",
+        en: "I first became interested in music when I was about 8 or 9 years old. At that time, I used to listen to songs by a Korean pop group called g.o.d. My older sister was a big fan, so I often heard their songs at home a lot. My favorite song was called 'Road,' which has emotional lyrics and a peaceful mood. I remember listening to it over and over again. Now, I'm not very picky about music, and I enjoy many different genres. Sometimes, I like to listen to classical music.",
+        ko: "8~9세 무렵 누나가 팬이라 집에서 g.o.d 노래를 자주 들으며 입문. 최애곡 '길'(감성적 가사, 평화로운 분위기)을 반복 재생함. 현재는 장르 가리지 않고 가끔 클래식도 즐겨 들음.",
+        vocab: [
+          "stood out to me : 내 눈에 띄었다, 인상 깊었다",
+          "lyrics [리릭스] : 노래의 가사",
+          "What made you ~ : 무엇이 너를 ~하게 만들었니?",
+          "start showing interest : 흥미를 보이기 시작하다"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u13",
+        category: "음악",
+        title: "음악을 언제 어디서 듣는지, 왜 듣는지",
+        question: "I'd like to know how you enjoy music. When do you usually listen to music? Where do you normally go to enjoy listening to music? What devices do you use?",
+        en: "Music is a big part of my life, and I enjoy it pretty much anytime, anywhere. These days, I usually listen to music on my smartphone with wireless earphones. I often listen to music when I walk, drive, or study. It helps me relax and focus. Usually, I listen to music at home or in my car. Sometimes, I also go to concerts when my favorite singer has a show. Personally, I like listening to music alone because I can focus on the music.",
+        ko: "언제 어디서나 음악 감상. 요즘은 스마트폰과 무선 이어폰 사용. 걷거나 운전, 공부할 때 들으며 휴식과 집중에 도움. 집이나 차에서 주로 듣고 콘서트도 가끔 감. 음악에 집중할 수 있어 혼자 듣는 걸 선호.",
+        vocab: [
+          "make time go by : 시간이 지나가게 만든다 / go by faster : 더 빠르게 지나가다",
+          "I'd like to / I would like to : ~하고 싶다",
+          "the way you listen to music = how you listen to music",
+          "keep + 목적어 + 형용사 : 목적어를 형용사하게 만들다/유지하다 | perform : 공연하다"
+        ],
+        status: "todo"
+      },
+      {
+        id: "u14",
+        category: "음악",
+        title: "라이브 음악 들었던 경험 (콘서트, 라이브 카페)",
+        question: "Tell me about a time you went to a concert or listened to live music. When and where was it, and how was the experience?",
+        en: "Recently, I went to a concert with my friend. It was a concert by a famous classical guitarist. There were so many fans because all the tickets were sold out. The hall was very quiet, and everyone was deeply focused on the music. I loved the warm and peaceful guitar sound, and I had a great time. For me, it was the best concert ever because it was worth the money I spent.",
+        ko: "최근 친구와 유명 클래식 기타리스트 콘서트 관람. 전석 매진으로 팬들이 많았고, 공연장은 조용하고 모두 음악에 깊이 몰입함. 따뜻하고 평화로운 기타 소리가 좋았고 돈이 아깝지 않은 최고의 공연.",
+        vocab: [
+          "venue : 행사나 공연, 모임이 열리는 장소",
+          "be packed : 가득차다",
+          "sang along (sing along의 과거형) : (노래를) 따라 불렀다"
+        ],
+        status: "todo"
+      }
+    ];
+
+    const STORAGE_KEY = "opic_script_studio_v3";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            scripts: [...DEFAULT_SCRIPTS],
+            activeId: DEFAULT_SCRIPTS[0].id,
+            activeTopic: "전체",
+            mode: "read",
+            blankRatio: 0.3,
+            showKorean: true,
+            searchQuery: ""
+          };
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.scripts) || parsed.scripts.length === 0) {
+          parsed.scripts = [...DEFAULT_SCRIPTS];
+        }
+        return {
+          scripts: parsed.scripts,
+          activeId: parsed.activeId || parsed.scripts[0].id,
+          activeTopic: parsed.activeTopic || "전체",
+          mode: parsed.mode || "read",
+          blankRatio: parsed.blankRatio || 0.3,
+          showKorean: parsed.showKorean !== undefined ? parsed.showKorean : true,
+          searchQuery: ""
+        };
+      } catch (e) {
+        return {
+          scripts: [...DEFAULT_SCRIPTS],
+          activeId: DEFAULT_SCRIPTS[0].id,
+          activeTopic: "전체",
+          mode: "read",
+          blankRatio: 0.3,
+          showKorean: true,
+          searchQuery: ""
+        };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          scripts: state.scripts,
+          activeId: state.activeId,
+          activeTopic: state.activeTopic,
+          mode: state.mode,
+          blankRatio: state.blankRatio,
+          showKorean: state.showKorean
+        }));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let blankMaskSeed = 1;
+    let revealedIndices = new Set();
+    let editingScriptId = null;
+    let isPlayingAll = false;
+    let toastTimer = null;
+
+    let recallTimer = null;
+    let recallSeconds = 0;
+    let recallRunning = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let recordedUrl = null;
+    let recognition = null;
+    let finalTranscript = "";
+
+    // ==========================================
+    // 2. HELPERS
+    // ==========================================
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function speakText(text, onEnd) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저는 음성 재생(TTS)을 지원하지 않습니다.");
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = parseFloat(document.getElementById("ttsSpeedSelect").value) || 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+      utter.onend = () => { if (onEnd) onEnd(); };
+      utter.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function seededRandom(seed) {
+      const x = Math.sin(seed) * 10000;
+      return x - Math.floor(x);
+    }
+
+    function countWords(str) {
+      return str.trim() ? str.trim().split(/\s+/).length : 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function maskFirstLetter(word) {
+      return word.replace(/[A-Za-z']+/g, (match) => {
+        if (match.length <= 1) return match;
+        return match[0] + "_".repeat(Math.min(match.length - 1, 6));
+      });
+    }
+
+    // ==========================================
+    // 3. RENDER FUNCTIONS
+    // ==========================================
+    function renderAll() {
+      renderSidebar();
+      renderStudio();
+    }
+
+    function renderSidebar() {
+      const total = state.scripts.length;
+      const mastered = state.scripts.filter(s => s.status === "mastered").length;
+      document.getElementById("masteredStatsText").textContent = `${mastered} / ${total} 암기 완료`;
+
+      const topics = ["전체", ...new Set(state.scripts.map(s => s.category || "기타"))];
+      if (!topics.includes(state.activeTopic)) state.activeTopic = "전체";
+      const topicEl = document.getElementById("topicFilterContainer");
+      topicEl.innerHTML = topics.map(t => {
+        const active = state.activeTopic === t;
+        return `<button type="button" data-topic="${escapeHtml(t)}" class="topic-pill ${active ? "active" : ""}">${escapeHtml(t)}</button>`;
+      }).join("");
+
+      topicEl.querySelectorAll(".topic-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTopic = btn.dataset.topic;
+          saveState();
+          renderSidebar();
+        });
+      });
+
+      const query = state.searchQuery.trim().toLowerCase();
+      const filtered = state.scripts.filter(s => {
+        const matchesTopic = state.activeTopic === "전체" || (s.category || "기타") === state.activeTopic;
+        const matchesQuery = !query ||
+          s.title.toLowerCase().includes(query) ||
+          (s.category || "").toLowerCase().includes(query) ||
+          (s.question || "").toLowerCase().includes(query);
+        return matchesTopic && matchesQuery;
+      });
+
+      document.getElementById("scriptCountBadge").textContent = `${filtered.length}개`;
+      const container = document.getElementById("scriptListContainer");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding:24px;text-align:center;font-size:12px;color:#94a3b8;">해당 주제나 검색어에 맞는 항목이 없습니다.</div>`;
+        return;
+      }
+
+      const statusBadgeMap = {
+        todo: { label: "미암기", cls: "badge-todo" },
+        learning: { label: "연습중", cls: "badge-learning" },
+        mastered: { label: "암기완료", cls: "badge-mastered" }
+      };
+
+      container.innerHTML = filtered.map(s => {
+        const active = s.id === state.activeId;
+        const st = statusBadgeMap[s.status] || statusBadgeMap.todo;
+        return `
+          <button type="button" data-sid="${escapeHtml(s.id)}" class="script-item ${active ? "active" : ""}">
+            <div class="item-meta">
+              <span style="font-size:11px;font-weight:700;color:var(--primary);">${escapeHtml(s.category || "기타")}</span>
+              <span class="badge ${st.cls}">${st.label}</span>
+            </div>
+            <p class="item-title">${escapeHtml(s.title)}</p>
+            <p class="item-sub">${escapeHtml(s.question || "")}</p>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".script-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.activeId !== btn.dataset.sid) {
+            state.activeId = btn.dataset.sid;
+            revealedIndices.clear();
+            stopRecallRuntime();
+            document.getElementById("feedbackReportPanel").classList.add("hidden");
+            document.getElementById("spokenTranscriptInput").value = "";
+            saveState();
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderStudio() {
+      const active = state.scripts.find(s => s.id === state.activeId);
+      const emptyBox = document.getElementById("emptyStateBox");
+      const studioCard = document.getElementById("studioCard");
+
+      if (!active) {
+        emptyBox.classList.remove("hidden");
+        studioCard.classList.add("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      studioCard.classList.remove("hidden");
+
+      document.getElementById("activeCategoryBadge").textContent = active.category || "기타";
+      document.getElementById("activeWordCount").textContent = `${countWords(active.en)} words`;
+      document.getElementById("activeScriptTitle").textContent = active.title;
+      document.getElementById("activeQuestionText").textContent = active.question || `Tell me about ${active.title}.`;
+      document.getElementById("statusSelect").value = active.status || "todo";
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+
+      const blankControls = document.getElementById("blankControls");
+      const revealAllWrap = document.getElementById("revealAllWrap");
+      const blindBox = document.getElementById("blindRecallBox");
+      const engDisplay = document.getElementById("englishScriptDisplay");
+
+      blankControls.classList.add("hidden");
+      revealAllWrap.classList.add("hidden");
+      blindBox.classList.add("hidden");
+      engDisplay.classList.remove("hidden");
+
+      document.querySelectorAll(".ratio-btn").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.ratio) === state.blankRatio);
+      });
+
+      const guide = document.getElementById("modeGuideText");
+
+      if (state.mode === "read") {
+        guide.textContent = "문장을 클릭하면 해당 문장만 원어민 발음으로 들을 수 있습니다.";
+        renderReadMode(active.en);
+      } else if (state.mode === "blank") {
+        blankControls.classList.remove("hidden");
+        revealAllWrap.classList.remove("hidden");
+        guide.textContent = "빈칸을 클릭하면 단어가 나타납니다. 속으로 말해보고 확인하세요.";
+        renderBlankMode(active.en);
+      } else if (state.mode === "firstLetter") {
+        revealAllWrap.classList.remove("hidden");
+        guide.textContent = "첫 글자만 보고 말해보세요. 막히는 단어를 클릭하면 정답이 보입니다.";
+        renderFirstLetterMode(active.en);
+      } else if (state.mode === "blind") {
+        engDisplay.classList.add("hidden");
+        blindBox.classList.remove("hidden");
+        guide.textContent = "한글 키워드만 보고 아래 녹음 스튜디오에서 직접 말해보세요.";
+        document.getElementById("peekOriginalBox").textContent = active.en;
+        document.getElementById("peekOriginalBox").classList.add("hidden");
+      }
+
+      const koBox = document.getElementById("koreanMeaningBox");
+      const vocabBox = document.getElementById("vocabNotesBox");
+      const koBtn = document.getElementById("toggleKoreanBtn");
+
+      document.getElementById("activeKoreanText").textContent = active.ko || "(등록된 한글 요약/키워드가 없습니다.)";
+      const vocabArr = Array.isArray(active.vocab) ? active.vocab.filter(Boolean) : [];
+      document.getElementById("activeVocabList").innerHTML = vocabArr.length > 0
+        ? vocabArr.map(v => `<li>${escapeHtml(v)}</li>`).join("")
+        : `<li>등록된 어휘·문법 메모가 없습니다.</li>`;
+
+      if (state.showKorean) {
+        koBox.classList.remove("hidden");
+        vocabBox.classList.toggle("hidden", vocabArr.length === 0);
+        koBtn.textContent = "키워드·표현 숨기기";
+      } else {
+        koBox.classList.add("hidden");
+        vocabBox.classList.add("hidden");
+        koBtn.textContent = "키워드·표현 보기";
+      }
+    }
+
+    function renderReadMode(text) {
+      const container = document.getElementById("englishScriptDisplay");
+      const sentences = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [text];
+      container.innerHTML = sentences.map((s, idx) =>
+        `<span data-sent-idx="${idx}" class="sent-span">${escapeHtml(s)}</span>`
+      ).join("");
+
+      container.querySelectorAll(".sent-span").forEach(span => {
+        span.addEventListener("click", () => {
+          container.querySelectorAll(".sent-span").forEach(el => el.classList.remove("sentence-active"));
+          span.classList.add("sentence-active");
+          speakText(span.textContent, () => span.classList.remove("sentence-active"));
+        });
+      });
+    }
+
+    function renderBlankMode(text) {
+      const container = document.getElementById("englishScriptDisplay");
+      const tokens = text.split(/(\s+)/);
+      const seed = blankMaskSeed * 97 + text.length;
+
+      container.innerHTML = tokens.map((tok, idx) => {
+        if (/^\s+$/.test(tok)) return tok;
+        const cleanLen = tok.replace(/[^A-Za-z]/g, "").length;
+        const r = seededRandom(seed + idx * 13);
+        if (!(cleanLen >= 3 && r < state.blankRatio)) return `<span>${escapeHtml(tok)}</span>`;
+        const isRev = revealedIndices.has(idx);
+        return `<span data-widx="${idx}" class="blank-chip ${isRev ? "revealed" : ""}">${escapeHtml(tok)}</span>`;
+      }).join("");
+
+      container.querySelectorAll(".blank-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const widx = parseInt(chip.dataset.widx, 10);
+          if (revealedIndices.has(widx)) revealedIndices.delete(widx);
+          else revealedIndices.add(widx);
+          chip.classList.toggle("revealed");
+        });
+      });
+    }
+
+    function renderFirstLetterMode(text) {
+      const container = document.getElementById("englishScriptDisplay");
+      const tokens = text.split(/(\s+)/);
+
+      container.innerHTML = tokens.map((tok, idx) => {
+        if (/^\s+$/.test(tok)) return tok;
+        const isRev = revealedIndices.has(idx);
+        const display = isRev ? tok : maskFirstLetter(tok);
+        return `<span data-widx="${idx}" data-orig="${encodeURIComponent(tok)}" class="hint-word ${isRev ? "revealed" : ""}">${escapeHtml(display)}</span>`;
+      }).join("");
+
+      container.querySelectorAll(".hint-word").forEach(span => {
+        span.addEventListener("click", () => {
+          const widx = parseInt(span.dataset.widx, 10);
+          const orig = decodeURIComponent(span.dataset.orig);
+          if (revealedIndices.has(widx)) {
+            revealedIndices.delete(widx);
+            span.classList.remove("revealed");
+            span.textContent = maskFirstLetter(orig);
+          } else {
+            revealedIndices.add(widx);
+            span.classList.add("revealed");
+            span.textContent = orig;
+          }
+        });
+      });
+    }
+
+    // ==========================================
+    // 4. RECORDING, STT & SPEAKING FEEDBACK
+    // ==========================================
+    function updateRecallTimerUI() {
+      const m = String(Math.floor(recallSeconds / 60)).padStart(2, "0");
+      const s = String(recallSeconds % 60).padStart(2, "0");
+      document.getElementById("recallTimerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function stopRecallRuntime() {
+      recallRunning = false;
+      clearInterval(recallTimer);
+      recallTimer = null;
+      recallSeconds = 0;
+      updateRecallTimerUI();
+      document.getElementById("recallTimerBtn").textContent = "타이머만 시작";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isPlayingAll = false;
+      document.getElementById("playAllAudioLabel").textContent = "전체 듣기";
+      if (recognition) { try { recognition.stop(); } catch (e) {} }
+      if (isRecording && mediaRecorder) {
+        try { mediaRecorder.stop(); } catch (e) {}
+        isRecording = false;
+        document.getElementById("recallRecordLabel").textContent = "답변 녹음 시작";
+        document.getElementById("recallRecordDot").classList.remove("pulse-ring");
+      }
+    }
+
+    function initSpeechRecognitionSupportBadge() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      document.getElementById("sttSupportBadge").textContent = SR ? "음성인식 지원" : "직접 입력 지원";
+    }
+
+    async function toggleRecallRecording() {
+      const label = document.getElementById("recallRecordLabel");
+      const dot = document.getElementById("recallRecordDot");
+      const player = document.getElementById("recallAudioPlayer");
+
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
+        isRecording = false;
+        label.textContent = "다시 녹음하기";
+        dot.classList.remove("pulse-ring");
+        if (recallRunning) {
+          clearInterval(recallTimer);
+          recallRunning = false;
+          document.getElementById("recallTimerBtn").textContent = "타이머 재개";
+        }
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("로컬 파일(file://) 환경에서는 보안상 마이크가 제한될 수 있습니다. 아래 입력창에 말한 문장을 입력해 피드백을 받아보세요.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+          recordedUrl = URL.createObjectURL(blob);
+          player.src = recordedUrl;
+          player.classList.remove("hidden");
+          stream.getTracks().forEach(t => t.stop());
+          if (document.getElementById("spokenTranscriptInput").value.trim().length > 0) {
+            analyzeSpokenAnswer();
+          }
+        };
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) {
+          finalTranscript = "";
+          document.getElementById("spokenTranscriptInput").value = "";
+          recognition = new SR();
+          recognition.lang = "en-US";
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.onresult = (event) => {
+            let interim = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const t = event.results[i][0].transcript;
+              if (event.results[i].isFinal) finalTranscript += t + " ";
+              else interim += t;
+            }
+            document.getElementById("spokenTranscriptInput").value = (finalTranscript + interim).trim();
+          };
+          recognition.onerror = () => {};
+          try { recognition.start(); } catch (e) {}
+        }
+
+        mediaRecorder.start();
+        isRecording = true;
+        recallSeconds = 0;
+        updateRecallTimerUI();
+        clearInterval(recallTimer);
+        recallRunning = true;
+        recallTimer = setInterval(() => {
+          recallSeconds += 1;
+          updateRecallTimerUI();
+        }, 1000);
+        document.getElementById("recallTimerBtn").textContent = "일시정지";
+        label.textContent = "녹음 중지 & 분석";
+        dot.classList.add("pulse-ring");
+        showToast("녹음이 시작되었습니다. 영어로 답변해 보세요!");
+      } catch (err) {
+        showToast("마이크 권한이 필요합니다. (로컬 file:// 환경에서는 브라우저 정책상 제한될 수 있습니다)");
+      }
+    }
+
+    function normalizeWords(text) {
+      return text.toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
+    }
+
+    function analyzeSpokenAnswer() {
+      const active = state.scripts.find(s => s.id === state.activeId);
+      if (!active) return;
+
+      const spokenRaw = document.getElementById("spokenTranscriptInput").value.trim();
+      if (!spokenRaw) {
+        showToast("먼저 녹음으로 말하거나 내가 말한 답변을 입력해 주세요.");
+        return;
+      }
+
+      const targetWords = normalizeWords(active.en);
+      const spokenWords = normalizeWords(spokenRaw);
+      const spokenSet = new Set(spokenWords);
+
+      const stopWords = new Set(["a", "an", "the", "is", "am", "are", "was", "were", "to", "of", "in", "on", "at", "and", "or", "for", "with", "it", "my", "i", "you", "that", "this"]);
+      const targetContentWords = [...new Set(targetWords.filter(w => w.length >= 3 && !stopWords.has(w)))];
+      const matchedContent = targetContentWords.filter(w => spokenSet.has(w));
+      const missedContent = targetContentWords.filter(w => !spokenSet.has(w));
+
+      const matchRate = targetContentWords.length > 0
+        ? Math.round((matchedContent.length / targetContentWords.length) * 100)
+        : 100;
+
+      const fillerList = ["well", "actually", "honestly", "because", "so", "however", "luckily", "also", "recently", "definitely", "really", "especially", "personally"];
+      const usedFillers = fillerList.filter(f => spokenSet.has(f));
+      const wpm = recallSeconds >= 5 ? Math.round((spokenWords.length / recallSeconds) * 60) : null;
+
+      document.getElementById("fbMatchRate").textContent = `${matchRate}%`;
+      document.getElementById("fbWordCount").textContent = `${spokenWords.length} 단어`;
+      document.getElementById("fbWpmOrFiller").textContent = wpm ? `${wpm} WPM` : `필러 ${usedFillers.length}개`;
+
+      const badge = document.getElementById("fbOverallBadge");
+      if (matchRate >= 75) {
+        badge.textContent = "훌륭함 (AL/IH 수준)";
+        badge.className = "badge badge-mastered";
+      } else if (matchRate >= 45) {
+        badge.textContent = "양호 (핵심 보완 추천)";
+        badge.className = "badge badge-learning";
+      } else {
+        badge.textContent = "연습 필요 (STEP 2~3 복습)";
+        badge.className = "badge";
+        badge.style.background = "var(--rose-soft)";
+        badge.style.color = "#be123c";
+      }
+
+      const missedBox = document.getElementById("fbMissedBox");
+      const missedTags = document.getElementById("fbMissedTags");
+      if (missedContent.length === 0) {
+        missedBox.classList.add("hidden");
+      } else {
+        missedBox.classList.remove("hidden");
+        missedTags.innerHTML = missedContent.slice(0, 12).map(w =>
+          `<span class="missed-tag">${escapeHtml(w)}</span>`
+        ).join("");
+      }
+
+      const tips = [];
+      if (matchRate >= 80) {
+        tips.push("핵심 어휘와 문장 구조를 매우 정확하게 인출했습니다! 이제 억양과 자연스러운 강세에 집중해 보세요.");
+      } else if (matchRate >= 50) {
+        tips.push(`핵심 단어 중 ${matchedContent.length}개를 잘 살렸습니다. 빠진 단어를 STEP 2(빈칸 채우기)로 한 번 더 확인해 보세요.`);
+      } else {
+        tips.push("아직 스크립트의 핵심 키워드가 많이 빠졌습니다. STEP 3(첫 글자 힌트)를 보며 문장 뼈대부터 다시 입에 붙여보세요.");
+      }
+
+      if (usedFillers.length === 0) {
+        tips.push("연결어나 필러(honestly, because, so, especially 등)가 감지되지 않았습니다. 문장 사이에 연결어를 넣으면 유창성 점수가 오릅니다.");
+      } else {
+        tips.push(`좋은 연결어/필러(${usedFillers.slice(0, 4).join(", ")})를 자연스럽게 활용했습니다.`);
+      }
+
+      if (wpm !== null) {
+        if (wpm < 95) tips.push(`발화 속도가 ${wpm} WPM으로 다소 느린 편입니다. 110~140 WPM을 목표로 조금 더 자신 있게 이어 말해보세요.`);
+        else if (wpm > 165) tips.push(`발화 속도가 ${wpm} WPM으로 빠른 편입니다. 핵심 단어에서 살짝 호흡을 쉬어가면 전달력이 좋아집니다.`);
+        else tips.push(`발화 속도(${wpm} WPM)가 오픽 원어민 평가자가 듣기에 가장 안정적인 범위입니다.`);
+      } else if (spokenWords.length < 25) {
+        tips.push("답변 분량이 다소 짧습니다. 이유(because)나 구체적 예시를 한 문장 더 덧붙여 보세요.");
+      }
+
+      document.getElementById("fbTipsList").innerHTML = tips.map(t => `<li>${escapeHtml(t)}</li>`).join("");
+      document.getElementById("feedbackReportPanel").classList.remove("hidden");
+    }
+
+    // ==========================================
+    // 5. DOWNLOAD SELF-CONTAINED HTML FOR MOBILE
+    // ==========================================
+    function downloadSelfHtml() {
+      try {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "opic_script_studio.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("오프라인 HTML 파일(opic_script_studio.html)이 저장되었습니다!");
+      } catch (e) {
+        showToast("파일 저장 중 오류가 발생했습니다.");
+      }
+    }
+
+    // ==========================================
+    // 6. EVENTS
+    // ==========================================
+    function initEvents() {
+      initSpeechRecognitionSupportBadge();
+
+      document.getElementById("downloadAppBtn").addEventListener("click", downloadSelfHtml);
+
+      document.getElementById("searchScriptInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderSidebar();
+      });
+
+      document.getElementById("statusSelect").addEventListener("change", (e) => {
+        const active = state.scripts.find(s => s.id === state.activeId);
+        if (!active) return;
+        active.status = e.target.value;
+        saveState();
+        renderSidebar();
+        showToast("암기 상태가 변경되었습니다.");
+      });
+
+      document.getElementById("playQuestionPromptBtn").addEventListener("click", () => {
+        const active = state.scripts.find(s => s.id === state.activeId);
+        if (active) speakText(active.question || active.title);
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          revealedIndices.clear();
+          saveState();
+          renderStudio();
+        });
+      });
+
+      document.querySelectorAll(".ratio-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.blankRatio = parseFloat(btn.dataset.ratio);
+          revealedIndices.clear();
+          saveState();
+          renderStudio();
+        });
+      });
+
+      document.getElementById("reshuffleBlanksBtn").addEventListener("click", () => {
+        blankMaskSeed += 1;
+        revealedIndices.clear();
+        renderStudio();
+      });
+
+      document.getElementById("revealAllBtn").addEventListener("click", () => {
+        const active = state.scripts.find(s => s.id === state.activeId);
+        if (!active) return;
+        active.en.split(/(\s+)/).forEach((_, idx) => revealedIndices.add(idx));
+        renderStudio();
+      });
+
+      document.getElementById("toggleKoreanBtn").addEventListener("click", () => {
+        state.showKorean = !state.showKorean;
+        saveState();
+        renderStudio();
+      });
+
+      document.getElementById("playAllAudioBtn").addEventListener("click", () => {
+        const active = state.scripts.find(s => s.id === state.activeId);
+        if (!active) return;
+        if (isPlayingAll) {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          isPlayingAll = false;
+          document.getElementById("playAllAudioLabel").textContent = "전체 듣기";
+          return;
+        }
+        isPlayingAll = true;
+        document.getElementById("playAllAudioLabel").textContent = "정지하기";
+        speakText(active.en, () => {
+          isPlayingAll = false;
+          document.getElementById("playAllAudioLabel").textContent = "전체 듣기";
+        });
+      });
+
+      document.getElementById("recallTimerBtn").addEventListener("click", () => {
+        if (recallRunning) {
+          clearInterval(recallTimer);
+          recallRunning = false;
+          document.getElementById("recallTimerBtn").textContent = "타이머 재개";
+        } else {
+          recallRunning = true;
+          document.getElementById("recallTimerBtn").textContent = "일시정지";
+          recallTimer = setInterval(() => {
+            recallSeconds += 1;
+            updateRecallTimerUI();
+          }, 1000);
+        }
+      });
+
+      document.getElementById("recallRecordBtn").addEventListener("click", toggleRecallRecording);
+      document.getElementById("analyzeFeedbackBtn").addEventListener("click", analyzeSpokenAnswer);
+
+      document.getElementById("peekOriginalBtn").addEventListener("click", () => {
+        document.getElementById("peekOriginalBox").classList.toggle("hidden");
+      });
+
+      document.getElementById("generateTopicQuestionBtn").addEventListener("click", () => {
+        const cat = document.getElementById("inputCategory").value.trim() || "주거/집";
+        const templates = TOPIC_QUESTION_TEMPLATES[cat] || [
+          `Tell me about ${cat}. What do you like most about it, and why?`,
+          `Describe a memorable experience related to ${cat}.`
+        ];
+        const currentQ = document.getElementById("inputQuestion").value.trim();
+        const nextQ = templates.find(q => q !== currentQ) || templates[0];
+        document.getElementById("inputQuestion").value = nextQ;
+        if (!document.getElementById("inputCategory").value.trim()) {
+          document.getElementById("inputCategory").value = cat;
+        }
+        showToast(`'${cat}' 주제 맞춤 질문이 생성되었습니다.`);
+      });
+
+      const modal = document.getElementById("scriptModal");
+      const openModal = (scriptToEdit = null) => {
+        editingScriptId = scriptToEdit ? scriptToEdit.id : null;
+        document.getElementById("modalTitle").textContent = scriptToEdit ? "질문 · 스크립트 수정" : "주제별 질문 & 스크립트 만들기";
+        document.getElementById("inputCategory").value = scriptToEdit ? scriptToEdit.category : "";
+        document.getElementById("inputTitle").value = scriptToEdit ? scriptToEdit.title : "";
+        document.getElementById("inputQuestion").value = scriptToEdit ? (scriptToEdit.question || "") : "";
+        document.getElementById("inputEnglish").value = scriptToEdit ? scriptToEdit.en : "";
+        document.getElementById("inputKorean").value = scriptToEdit ? scriptToEdit.ko : "";
+        document.getElementById("inputVocab").value = scriptToEdit && Array.isArray(scriptToEdit.vocab) ? scriptToEdit.vocab.join("\n") : "";
+        modal.classList.remove("hidden");
+      };
+      const closeModal = () => modal.classList.add("hidden");
+
+      document.getElementById("openNewScriptModalBtn").addEventListener("click", () => openModal(null));
+      document.getElementById("editScriptBtn").addEventListener("click", () => {
+        const active = state.scripts.find(s => s.id === state.activeId);
+        if (active) openModal(active);
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+
+      document.getElementById("scriptForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const category = document.getElementById("inputCategory").value.trim() || "내 스크립트";
+        const title = document.getElementById("inputTitle").value.trim();
+        const question = document.getElementById("inputQuestion").value.trim() || `Tell me about ${title}.`;
+        const en = document.getElementById("inputEnglish").value.trim();
+        const ko = document.getElementById("inputKorean").value.trim();
+        const vocab = document.getElementById("inputVocab").value.split("\n").map(v => v.trim()).filter(Boolean);
+        if (!title || !en) return;
+
+        if (editingScriptId) {
+          const target = state.scripts.find(s => s.id === editingScriptId);
+          if (target) {
+            target.category = category;
+            target.title = title;
+            target.question = question;
+            target.en = en;
+            target.ko = ko;
+            target.vocab = vocab;
+          }
+          showToast("수정되었습니다.");
+        } else {
+          const newId = "s_" + Date.now();
+          state.scripts.unshift({ id: newId, category, title, question, en, ko, vocab, status: "todo" });
+          state.activeId = newId;
+          state.activeTopic = "전체";
+          revealedIndices.clear();
+          showToast("새 질문과 스크립트가 등록되었습니다!");
+        }
+        saveState();
+        closeModal();
+        renderAll();
+      });
+
+      const delModal = document.getElementById("deleteModal");
+      document.getElementById("deleteScriptBtn").addEventListener("click", () => delModal.classList.remove("hidden"));
+      document.getElementById("cancelDeleteBtn").addEventListener("click", () => delModal.classList.add("hidden"));
+      document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+        state.scripts = state.scripts.filter(s => s.id !== state.activeId);
+        state.activeId = state.scripts[0] ? state.scripts[0].id : null;
+        saveState();
+        delModal.classList.add("hidden");
+        renderAll();
+        showToast("삭제되었습니다.");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
