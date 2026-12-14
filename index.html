@@ -769,11 +769,13 @@
                 <option value="learning">연습중</option>
                 <option value="mastered">암기완료</option>
               </select>
-              <button id="editScriptBtn" type="button" title="수정" class="btn-icon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              <button id="editScriptBtn" type="button" title="질문·스크립트 수정" class="btn btn-outline" style="padding:6px 10px;min-height:34px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                <span>수정</span>
               </button>
-              <button id="deleteScriptBtn" type="button" title="삭제" class="btn-icon danger">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              <button id="deleteScriptBtn" type="button" title="현재 스크립트 삭제" class="btn btn-outline" style="color:var(--rose);border-color:#fecdd3;padding:6px 10px;min-height:34px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                <span>삭제</span>
               </button>
             </div>
           </div>
@@ -1032,312 +1034,2032 @@
     };
 
     const DEFAULT_SCRIPTS = [
-      {
-        id: "u1",
-        category: "주거/집",
-        title: "나의 집 묘사 (가장 좋아하는 방) - 내부묘사",
-        question: "I'd like to know about your favorite place in your house. Why do you like it? Tell me in detail. / Tell me about your favorite room in your house. What is in there?",
-        en: "My home has three rooms, and the place I like most is the living room. I keep many hobby items there, like books and board games. After a stressful day at work, I always go to the living room to relax. I usually sit on the couch, watch TV, or enjoy some quiet time. Staying there helps me calm down, so there is no place better than home.",
-        koSentences: [
-          "우리 집에는 방이 세 개 있고, 내가 가장 좋아하는 공간은 거실이다.",
-          "그곳에는 책이나 보드게임 같은 취미 물품들을 많이 보관하고 있다.",
-          "직장에서 스트레스받는 하루를 보낸 후, 나는 항상 휴식을 취하러 거실로 간다.",
-          "보통 소파에 앉아 TV를 보거나 조용한 시간을 즐긴다.",
-          "거기 머무르면 마음이 진정되기 때문에, 집보다 더 좋은 곳은 없다."
-        ],
-        vocab: [
-          "spacious : 널찍한 (=roomy)",
-          "honestly : 1. 솔직히 2. 정말로 3. 정말, 참으로",
-          "as much ~ as possible : 가능한 한 ~하게",
-          "be related to : ~와 관련된 (things [that are] related to my hobbies)",
-          "make + 목적어 + 명사/형용사/동사원형 (사역동사)"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u2",
-        category: "주거/집",
-        title: "거주지 - 집에서 하는 일과 / 집안일 [루틴]",
-        question: "I'd like to know what you typically do on weekdays and weekends at home. Do you have any specific routine that you follow when you spend time at home?",
-        en: "On weekdays, I usually spend time at home after work. I like watching TV or reading a book on the couch. On weekends, I try to clean the house regularly. First, I open the windows, do the laundry, and clean the bathroom. I also take out the garbage once a week and fold clothes when they're dry. These are my routines at home.",
-        koSentences: [
-          "평일에는 보통 퇴근 후에 집에서 시간을 보낸다.",
-          "소파에 앉아 TV를 보거나 책 읽는 것을 좋아한다.",
-          "주말에는 규칙적으로 집을 청소하려고 노력한다.",
-          "먼저 창문을 열고, 빨래를 돌리고, 화장실을 청소한다.",
-          "또한 일주일에 한 번 쓰레기를 내다 버리고, 빨래가 마르면 옷을 갠다.",
-          "이것들이 집에서 하는 나의 일상 루틴이다."
-        ],
-        vocab: [
-          "These are the steps I follow to stay healthy. / That's the method I use to save money.",
-          "typically : 보통은, 일반적으로, 대체로 | specific : 구체적인, 명확한",
-          "keep + 목적어 + 형용사 : ~를 ~한 상태로 유지하다",
-          "spend + 시간/돈 + on / (doing) something",
-          "follow rules / instructions / someone's advice / a routine / your heart"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u3",
-        category: "주거/집",
-        title: "어렸을 때 집과 지금 집 비교 - 외부(동네)묘사",
-        question: "Compare your homes now and in the past. How have they changed? What is the biggest difference? Please tell me all the differences you notice.",
-        en: "When I was a kid, I lived in a low-rise apartment. There were no parks nearby, so I usually played in the parking lot with my friends. But now, I live in a high-rise apartment on the 12th floor. There are many nice parks around my apartment, so I often take a walk there. My current neighborhood is much more convenient, and I really like living here.",
-        koSentences: [
-          "어렸을 때 나는 저층 아파트에 살았다.",
-          "근처에 공원이 없어서 보통 친구들과 주차장에서 놀곤 했다.",
-          "하지만 지금은 12층짜리 고층 아파트에 살고 있다.",
-          "아파트 주변에 좋은 공원이 많아서 그곳에서 자주 산책을 한다.",
-          "지금 우리 동네는 훨씬 더 편리하고, 나는 이곳에 사는 것이 정말 좋다."
-        ],
-        vocab: [
-          "That's what my daily routine / weekend / life in the countryside looks like.",
-          "what ~ are like : ~가 어떤지 | live in + 장소 : ~에 살다",
-          "used to + 동사원형 : 예전에는 ~했었다",
-          "facilities : 1. 시설, 설비 2. 편의 시설 3. 기관/센터",
-          "pleasant : 기분 좋은, 유쾌한, 쾌적한"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u4",
-        category: "주거/집",
-        title: "집에 준 변화 (집 꾸미기)",
-        question: "Tell me about the last time you decorated your house. When was it? What did you do? Did you buy anything special to decorate your house?",
-        en: "I remember decorating my apartment for Christmas recently. My wife and I set up a Christmas tree in our living room. We put pretty lights and small decorations on the tree. After we finished, the living room felt very warm and cozy. We took some nice pictures together, and I still remember that happy moment.",
-        koSentences: [
-          "최근에 크리스마스를 맞아 아파트를 꾸몄던 기억이 난다.",
-          "아내와 나는 거실에 크리스마스 트리를 설치했다.",
-          "우리는 트리에 예쁜 조명과 작은 장식품들을 달았다.",
-          "끝내고 나니 거실이 매우 따뜻하고 아늑하게 느껴졌다.",
-          "함께 멋진 사진들도 찍었고, 나는 여전히 그 행복한 순간을 기억한다."
-        ],
-        vocab: [
-          "redid (redo의 과거) : 다시 하다 | brand new : 완전 새 것인",
-          "rearrange : 재배열하다, 바꾸다 | definitely : 분명히, 확실히",
-          "remember + to 동사 (앞으로 할 일) / ~ing (과거에 한 일)",
-          "worth + 명사/동명사 : ~의 가치가 있다"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u5",
-        category: "주거/집",
-        title: "집 주변 묘사 (동네 묘사)",
-        question: "Describe your neighborhood. Where do you live? How long have you been living there? Do you like your place? Why or why not?",
-        en: "My neighborhood is very green and peaceful because there are many parks around. It is very easy to find a nice park near my house. Best of all, the whole neighborhood is connected by these parks and walking trails. Along the trail, there are pretty flowers, trees, and a small stream in the middle. There are also many benches, so I can rest anytime and enjoy living here.",
-        koSentences: [
-          "우리 동네는 주변에 공원이 많아서 매우 푸르고 평화롭다.",
-          "집 근처에서 좋은 공원을 찾는 것이 아주 쉽다.",
-          "무엇보다 가장 좋은 점은, 동네 전체가 이 공원들과 산책로로 연결되어 있다는 것이다.",
-          "산책로를 따라 예쁜 꽃과 나무, 그리고 가운데에는 작은 시냇물이 있다.",
-          "벤치도 많아서 언제든 쉴 수 있고 이곳에 사는 것을 즐기고 있다."
-        ],
-        vocab: [
-          "감각동사(feel, look, sound, seem) + 형용사",
-          "love + 동명사 : 감정을 담은 표현에서 흔히 쓰임",
-          "balanced : 균형 잡힌 | welcoming : 환영하는, 따뜻하게 맞이하는",
-          "from up there : 저 위에서부터 | lively : 활기찬, 생기 넘치는"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u6",
-        category: "공원가기",
-        title: "공원가기 - 본인이 자주 가는 공원",
-        question: "You indicated in the survey that you like to go to parks. Tell me one of the parks that you often go to. Where is it located and why do you like to go there?",
-        en: "There are tons of parks in my neighborhood. So, it's very easy to find one. I usually go to the park near my house because it's connected to the whole neighborhood. Along the trail, there are flowers and trees and a small stream through the middle. There are also benches here and there. So, I can sit down and rest whenever I want.",
-        koSentences: [
-          "우리 동네에는 공원이 정말 많다.",
-          "그래서 공원 하나를 찾는 것이 매우 쉽다.",
-          "나는 보통 집 근처 공원에 가는데, 동네 전체와 연결되어 있기 때문이다.",
-          "산책로를 따라 꽃과 나무가 있고 가운데를 가로지르는 작은 시냇물이 있다.",
-          "곳곳에 벤치도 놓여 있다.",
-          "그래서 원할 때마다 앉아서 쉴 수 있다."
-        ],
-        vocab: [
-          "unwind : (사람이) 긴장을 풀다, 마음을 편하게 먹다, 쉬다"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u7",
-        category: "공원가기",
-        title: "공원가기 - 최근 공원에 가서 한 일 묘사",
-        question: "When was the last time you went to a park? Who did you go with? What did you do there? Did something special happen while you were there?",
-        en: "A few days ago, I went to the park near my house by myself. I wanted to get some exercise and enjoy the fresh air. I walked around the park and admired the trees and seasonal flowers. Then, I sat on a bench for a while and enjoyed the breeze. Nothing special happened, but it was peaceful and relaxing.",
-        koSentences: [
-          "며칠 전 나는 혼자서 집 근처 공원에 갔다.",
-          "운동을 조금 하고 신선한 공기를 마시고 싶었다.",
-          "공원 주변을 걸으며 나무들과 계절 꽃들을 감상했다.",
-          "그러고 나서 잠시 벤치에 앉아 산들바람을 즐겼다.",
-          "특별한 일은 없었지만 평화롭고 편안한 시간이었다."
-        ],
-        vocab: [
-          "by myself : 혼자 | admire : 감탄하다, 감상하다",
-          "for a while (잠시) / for a second / for a moment / for a long time",
-          "breeze : 산들바람 | Nothing special happened : 별일 없었다",
-          "feel refreshed : 상쾌함을 느끼다 (*feel + 형용사)"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u8",
-        category: "영화",
-        title: "좋아하는 영화 장르, 영화배우 묘사, 이유",
-        question: "You indicated in the survey that you like to watch movies. What kind of movies do you like to watch the most? Why do you like it? Tell me in detail.",
-        en: "I'm not very picky about movies and enjoy many different genres. But, out of all the genres, my all-time favorite is comedy. Especially, I really love movies with Jim Carrey. They're so funny that they always crack me up. Also, the storylines are very simple, easy to follow, and not violent. That is why anyone can watch and enjoy his movies. And I hope he continues to become even more popular around the world.",
-        koSentences: [
-          "나는 영화를 크게 가리지 않고 다양한 장르를 즐긴다.",
-          "하지만 모든 장르 중에서 내가 제일 좋아하는 것은 코미디이다.",
-          "특히 짐 캐리가 나오는 영화를 정말 좋아한다.",
-          "그의 영화는 너무 웃겨서 항상 나를 배꼽 빠지게 만든다.",
-          "또한 줄거리가 매우 단순하고 따라가기 쉬우며 폭력적이지 않다.",
-          "그것이 누구나 그의 영화를 보고 즐길 수 있는 이유이다.",
-          "그리고 그가 전 세계적으로 계속 더 인기를 얻기를 바란다."
-        ],
-        vocab: [
-          "hilarious : 아주 우스운 | crack me up : 웃겨 죽겠다",
-          "all-time favorite : 지금까지 중 가장 좋아하는 | twist : 반전",
-          "so ~ that ~ : 너무 ~해서 ~하다 | easy to + 동사 : ~하기 쉬운",
-          "cruel : 잔혹한, 무자비한 | violent : 폭력적 | Especially [이-스페-셜-리]"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u9",
-        category: "영화",
-        title: "최근에 영화 보러 가서 전후에 한 일들 묘사",
-        question: "Can you describe the most recent time you went to the movies? What did you do before, during, and after watching it? Who did you go with?",
-        en: "A few weeks ago, I went to a movie theater near my house with my wife. The theater was clean and had great facilities, so I really liked it. I went to see a movie called 'The Marvels.' Before the movie, I did some shopping and had lunch together. After the movie, we went to a nice pub and had a few drinks. It was a great day, and I really enjoyed spending time with my wife.",
-        koSentences: [
-          "몇 주 전에 아내와 함께 집 근처 영화관에 갔다.",
-          "영화관이 깨끗하고 시설이 훌륭해서 정말 마음에 들었다.",
-          "나는 '더 마블스'라는 영화를 보러 갔다.",
-          "영화를 보기 전에 함께 쇼핑을 조금 하고 점심을 먹었다.",
-          "영화를 본 후에는 분위기 좋은 펍에 가서 술을 몇 잔 마셨다.",
-          "멋진 하루였고, 아내와 함께 시간을 보내서 정말 즐거웠다."
-        ],
-        vocab: [
-          "typical : 1. 전형적인, 대표적인 2. 보통의, 일반적인 3. 늘하는 식의"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u10",
-        category: "영화",
-        title: "가장 기억에 남는 최근 영화 묘사 (트루먼 쇼)",
-        question: "Do you have a TV show or movie that was especially unforgettable in your memory? What kind of movie was it and why is it still fresh in your memory?",
-        en: "These days, I rarely go to movie theaters because I watch movies on Netflix at home. So today, I want to talk about my all-time favorite movie, 'The Truman Show.' It is about a man whose whole life is a fake TV show. When I watched it as a kid, the story was very shocking to me. Even now, I sometimes wonder if my life is like 'The Truman Show.' It is still fresh in my memory, and it is the best movie ever.",
-        koSentences: [
-          "요즘에는 집에서 넷플릭스로 영화를 보기 때문에 영화관에 거의 가지 않는다.",
-          "그래서 오늘은 내 인생 최고의 영화인 '트루먼 쇼'에 대해 이야기하고 싶다.",
-          "그것은 자신의 삶 전체가 가짜 TV 쇼인 한 남자에 관한 이야기이다.",
-          "어릴 때 그것을 봤을 때, 그 이야기가 나에게 매우 충격적이었다.",
-          "지금도 가끔 내 삶이 '트루먼 쇼' 같지는 않을까 궁금해진다.",
-          "여전히 내 기억 속에 생생하며, 역대 최고의 영화이다."
-        ],
-        vocab: [
-          "intense : 1. 극심한, 강렬한 2. 치열한 3. 열정적인, 진지한",
-          "emotional : 1. 정서의, 감정의 2. 감정을 자극하는 3. 감정적인"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u11",
-        category: "음악",
-        title: "좋아하는 음악 장르, 좋아하는 가수 - IU",
-        question: "You indicated in the survey that you enjoy listening to music. What kind of music do you listen to? Do you have any favorite musician or composer?",
-        en: "I'm not very picky about music and enjoy many different genres. But out of all singers, my absolute favorite is IU. She is well-known in Korea and has released many hit songs. One of my all-time favorites is 'Good Day', which has an upbeat tempo and cheerful mood. I really like her unique voice and singing style. And I hope she continues to become even more popular around the world.",
-        koSentences: [
-          "나는 음악을 크게 가리지 않고 다양한 장르를 즐긴다.",
-          "하지만 모든 가수 중에서 내가 가장 좋아하는 가수는 아이유(IU)이다.",
-          "그녀는 한국에서 잘 알려져 있고 많은 히트곡을 발표했다.",
-          "내가 가장 좋아하는 곡 중 하나는 경쾌한 템포와 밝은 분위기를 가진 '좋은 날'이다.",
-          "나는 그녀의 독특한 목소리와 창법을 정말 좋아한다.",
-          "그리고 그녀가 전 세계적으로 계속 더 유명해지기를 바란다."
-        ],
-        vocab: [
-          "indicate that ~ : ~라고 밝히다, 언급하다",
-          "genre [장르] : 장르, 유형, 형식",
-          "picky : 까다로운, 지나치게 꼼꼼한"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u12",
-        category: "음악",
-        title: "음악에 처음 관심을 갖게 된 계기, 취향 변화",
-        question: "Can you tell me how you got interested in listening to music? Tell me how you first became interested in music and how your taste has changed since you were little.",
-        en: "I first became interested in music when I was about 8 or 9 years old. At that time, I used to listen to songs by a Korean pop group called g.o.d. My older sister was a big fan, so I often heard their songs at home a lot. My favorite song was called 'Road,' which has emotional lyrics and a peaceful mood. I remember listening to it over and over again. Now, I'm not very picky about music, and I enjoy many different genres. Sometimes, I like to listen to classical music.",
-        koSentences: [
-          "나는 8살이나 9살 무렵에 처음 음악에 관심을 갖게 되었다.",
-          "그때 나는 g.o.d라는 한국 팝 그룹의 노래를 듣곤 했다.",
-          "누나가 열렬한 팬이어서 집에서 그들의 노래를 자주 많이 들었다.",
-          "내가 가장 좋아하던 노래는 감성적인 가사와 평화로운 분위기의 '길'이었다.",
-          "그 노래를 몇 번이고 반복해서 들었던 기억이 난다.",
-          "지금은 음악을 크게 가리지 않고 다양한 장르를 즐긴다.",
-          "가끔은 클래식 음악 듣는 것도 좋아한다."
-        ],
-        vocab: [
-          "stood out to me : 내 눈에 띄었다, 인상 깊었다",
-          "lyrics [리릭스] : 노래의 가사",
-          "What made you ~ : 무엇이 너를 ~하게 만들었니?",
-          "start showing interest : 흥미를 보이기 시작하다"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u13",
-        category: "음악",
-        title: "음악을 언제 어디서 듣는지, 왜 듣는지",
-        question: "I'd like to know how you enjoy music. When do you usually listen to music? Where do you normally go to enjoy listening to music? What devices do you use?",
-        en: "Music is a big part of my life, and I enjoy it pretty much anytime, anywhere. These days, I usually listen to music on my smartphone with wireless earphones. I often listen to music when I walk, drive, or study. It helps me relax and focus. Usually, I listen to music at home or in my car. Sometimes, I also go to concerts when my favorite singer has a show. Personally, I like listening to music alone because I can focus on the music.",
-        koSentences: [
-          "음악은 내 삶의 큰 부분이고, 거의 언제 어디서나 음악을 즐긴다.",
-          "요즘에는 주로 무선 이어폰을 끼고 스마트폰으로 음악을 듣는다.",
-          "걷거나, 운전하거나, 공부할 때 음악을 자주 듣는다.",
-          "그것은 내가 긴장을 풀고 집중하는 데 도움을 준다.",
-          "보통 집이나 차 안에서 음악을 듣는다.",
-          "가끔 내가 좋아하는 가수가 공연을 할 때 콘서트에도 간다.",
-          "개인적으로는 음악에 집중할 수 있어서 혼자 듣는 것을 좋아한다."
-        ],
-        vocab: [
-          "make time go by : 시간이 지나가게 만든다 / go by faster : 더 빠르게 지나가다",
-          "I'd like to / I would like to : ~하고 싶다",
-          "the way you listen to music = how you listen to music",
-          "keep + 목적어 + 형용사 : 목적어를 형용사하게 만들다/유지하다 | perform : 공연하다"
-        ],
-        status: "todo"
-      },
-      {
-        id: "u14",
-        category: "음악",
-        title: "라이브 음악 들었던 경험 (콘서트, 라이브 카페)",
-        question: "Tell me about a time you went to a concert or listened to live music. When and where was it, and how was the experience?",
-        en: "Recently, I went to a concert with my friend. It was a concert by a famous classical guitarist. There were so many fans because all the tickets were sold out. The hall was very quiet, and everyone was deeply focused on the music. I loved the warm and peaceful guitar sound, and I had a great time. For me, it was the best concert ever because it was worth the money I spent.",
-        koSentences: [
-          "최근에 친구와 함께 콘서트에 갔다.",
-          "유명한 클래식 기타리스트의 콘서트였다.",
-          "모든 티켓이 매진될 정도로 팬들이 정말 많았다.",
-          "공연장은 매우 조용했고 모두가 음악에 깊이 집중했다.",
-          "나는 따뜻하고 평화로운 기타 소리가 너무 좋았고 즐거운 시간을 보냈다.",
-          "나에게 그 공연은 내가 쓴 돈의 가치가 충분했던 역대 최고의 콘서트였다."
-        ],
-        vocab: [
-          "venue : 행사나 공연, 모임이 열리는 장소",
-          "be packed : 가득차다",
-          "sang along (sing along의 과거형) : (노래를) 따라 불렀다"
-        ],
-        status: "todo"
-      }
-    ];
+  {
+    "id": "ex_1",
+    "category": "집/주거",
+    "title": "나의 집 묘사 (가장 좋아하는 방) - 내부묘사",
+    "question": "I'd like to know about your favorite place in your house. Why do you like it? Tell me in detail. Tell me about your favorite room in your house. What makes you like that room the most? What is in there? Tell me in as much detail as possible.",
+    "en": "My home has three rooms, and the place I like most is the living room. I keep many hobby items there, like books and board games. After a stressful day at work, I always go to the living room to relax. I usually sit on the couch, watch TV, or enjoy some quiet time. Staying there helps me calm down, so there is no place better than home.",
+    "enSentences": [
+      "My home has three rooms, and the place I like most is the living room.",
+      "I keep many hobby items there, like books and board games.",
+      "After a stressful day at work, I always go to the living room to relax.",
+      "I usually sit on the couch, watch TV, or enjoy some quiet time.",
+      "Staying there helps me calm down, so there is no place better than home."
+    ],
+    "koSentences": [
+      "우리 집에는 방이 세 개 있고, 내가 가장 좋아하는 공간은 거실이다.",
+      "그곳에는 책이나 보드게임 같은 취미 물품들을 많이 보관하고 있다.",
+      "직장에서 스트레스받는 하루를 보낸 후, 나는 항상 휴식을 취하러 거실로 간다.",
+      "보통 소파에 앉아 TV를 보거나 조용한 시간을 즐긴다.",
+      "거기 머무르면 마음이 진정되기 때문에, 집보다 더 좋은 곳은 없다."
+    ],
+    "vocab": [
+      "spacious : 널찍한 (=roomy)",
+      "make + 목적어 + 명사 : 목적어를 ~로 만들다",
+      "honestly : 1. 솔직히 2. 정말로 3. 정말, 참으로",
+      "make + 목적어 + 형용사 : 목적어를 ~한 상태로 만들다",
+      "as much ~ as possible : 가능한 한 ~하게",
+      "make + 목적어 + 동사원형 → ★사역동사★ : 목적어가 어떤 행동을 하게 하다.",
+      "be related to : ~와 관련된 (things [that are] related to my hobbies)"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_2",
+    "category": "집/주거",
+    "title": "거주지 - 집에서 하는 일과-집안 일 묘사(청소, 빨레) [루틴]",
+    "question": "I'd like to know what you typically do on weekdays and weekends at home. Do you have any specific routine that you follow when you spend time at home? Tell me in detail.",
+    "en": "On weekdays, I usually spend time at home after work. I like watching TV or reading a book on the couch. On weekends, I try to clean the house regularly. First, I open the windows, do the laundry, and clean the bathroom. I also take out the garbage once a week and fold clothes when they're dry. These are my routines at home.",
+    "enSentences": [
+      "On weekdays, I usually spend time at home after work.",
+      "I like watching TV or reading a book on the couch.",
+      "On weekends, I try to clean the house regularly.",
+      "First, I open the windows, do the laundry, and clean the bathroom.",
+      "I also take out the garbage once a week and fold clothes when they're dry.",
+      "These are my routines at home."
+    ],
+    "koSentences": [
+      "평일에는 보통 퇴근 후에 집에서 시간을 보낸다.",
+      "소파에 앉아 TV를 보거나 책 읽는 것을 좋아한다.",
+      "주말에는 규칙적으로 집을 청소하려고 노력한다.",
+      "먼저 창문을 열고, 빨래를 돌리고, 화장실을 청소한다.",
+      "또한 일주일에 한 번 쓰레기를 내다 버리고, 빨래가 마르면 옷을 갠다.",
+      "이것들이 집에서 하는 나의 일상 루틴이다."
+    ],
+    "vocab": [
+      "These are the steps I follow to stay healthy.",
+      "건강을 유지하기 위해 내가 따르는 단계들이야",
+      "follow rules : 규칙을 따르다",
+      "That's the method I use to save money.",
+      "저건 내가 돈을 아끼기 위해 사용하는 방법이야.",
+      "follow instructions : 지시에 따르다",
+      "Here are some tips I follow to reduce stress.",
+      "스트레스를 줄이기 위해 내가 따르는 몇 가지 팁이야.",
+      "follow someone's advice : ~의 조언을 따르다.",
+      "typically : 보통은, 일반적으로, 대체로",
+      "시간/돈 + spend + 목적어 + on + 활동/대상",
+      "follow a routine : 루틴을 따르다",
+      "specific : 구체적인, 명확한, 특정한",
+      "spend + 시간/돈 (목적어) + (doing) something",
+      "follow your heart : 마음을 따르다",
+      "keep + 목적어 + 형용사 : ~를 ~한 상태로 유지하다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_3",
+    "category": "집/주거",
+    "title": "어렸을 때 집과 지금 집 비교-외부(동네)묘사",
+    "question": "Compare your homes now and in the past. How have they changed? What is the biggest difference? Is it the size? Is it the number of rooms? Please tell me all the differences you notice.",
+    "en": "When I was kid, I lived in a low-rise apartment. There were no parks nearby, so I usually played in the parking lot with my friends. But now, I live in a high-rise apartment on the 12th floor. There are many nice parks around the my apartment, so I often take a walk there. My current neighborhood is much more convenient, and I really like living here.",
+    "enSentences": [
+      "When I was kid, I lived in a low-rise apartment.",
+      "There were no parks nearby, so I usually played in the parking lot with my friends.",
+      "But now, I live in a high-rise apartment on the 12th floor.",
+      "There are many nice parks around the my apartment, so I often take a walk there.",
+      "My current neighborhood is much more convenient, and I really like living here."
+    ],
+    "koSentences": [
+      "어렸을 때 나는 저층 아파트에 살았다.",
+      "근처에 공원이 없어서 보통 친구들과 주차장에서 놀곤 했다.",
+      "하지만 지금은 12층짜리 고층 아파트에 살고 있다.",
+      "아파트 주변에 좋은 공원이 많아서 그곳에서 자주 산책을 한다.",
+      "지금 우리 동네는 훨씬 더 편리하고, 나는 이곳에 사는 것이 정말 좋다."
+    ],
+    "vocab": [
+      "That's what my daily routine looks like.",
+      "그것은 제 일상 루틴의 모습이에요.",
+      "what ~ are like : ~가 어떤지",
+      "This is what my job is like.",
+      "이게 제 직업이 어떤지에요.",
+      "live in + 장소 : ~에 살다, ~에 거주하다",
+      "That's what my weekend usually looks like.",
+      "그것은 제 주말의 보통 모습이에요.",
+      "used to + 동사원형 : 예전에는 ~ 했었다/ ~였었다.",
+      "That's what life is like in the countryside.",
+      "그것은 시골에서의 삶 이에요.",
+      "pleasant [plεzent] : 기분 좋은, 유쾌한, 쾌적한",
+      "facilities [fe'silitiz, 퍼-씰러-티즈] : 1. 시설, 설비, 2 편의 시설, 서비스 기능, 3. 기고나 또는 센터"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_4",
+    "category": "집/주거",
+    "title": "집에 준 변화",
+    "question": "Tell me about the last time you decorated your house. When was it? What did you do? Did you buy anything special to decorate your house? Tell me everything.",
+    "en": "I remember decorating my apartment for Christmas recently. My wife and I set up a Christmas tree in our living room. We put pretty lights and small decorations on the tree. After we finished, the living room felt very warm and cozy. We took some nice pictures together, and I still remember that happy moment.",
+    "enSentences": [
+      "I remember decorating my apartment for Christmas recently.",
+      "My wife and I set up a Christmas tree in our living room.",
+      "We put pretty lights and small decorations on the tree.",
+      "After we finished, the living room felt very warm and cozy.",
+      "We took some nice pictures together, and I still remember that happy moment."
+    ],
+    "koSentences": [
+      "최근에 크리스마스를 맞아 아파트를 꾸몄던 기억이 난다.",
+      "아내와 나는 거실에 크리스마스 트리를 설치했다.",
+      "우리는 트리에 예쁜 조명과 작은 장식품들을 달았다.",
+      "끝내고 나니 거실이 매우 따뜻하고 아늑하게 느껴졌다.",
+      "함께 멋진 사진들도 찍었고, 나는 여전히 그 행복한 순간을 기억한다."
+    ],
+    "vocab": [
+      "redid [리디드](redo의 과거) (어떤 것을)다시 하다",
+      "rearrange 1.재배열[배치]하다, (몸의 자세를)바꾸다, 2. 재조정하다.",
+      "brand new 완전 새 것인",
+      "definitely 1. (강조의 의미로 쓰여) 분명히[틀림없이], 절대(로), 2. 확실히, 분명히",
+      "remember + to 동사 : 앞으로 할 일을 잊지 않고 하다.",
+      "remember ~ing : 과거에 한 일을 기억하다.",
+      "worth + 명사/동명사 : ~의 가치가 있다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_5",
+    "category": "집/주거",
+    "title": "집 주변 묘사",
+    "question": "Describee your neighborhood. Where do you live? How long have you been living there? Do you like your place? Why or Why not? What does it look like? Tell me everything about the place you live in.",
+    "en": "My neighborhood is very green and peaceful because there are many parks around. It is very easy to find a nice park near my house. Best of all, the whole neighborhood is connected by these parks and walking trails. Along the trail, there are pretty flowers, trees, and a small stream in the middle. There are also many benches, so I can rest anytime and enjoy living here.",
+    "enSentences": [
+      "My neighborhood is very green and peaceful because there are many parks around.",
+      "It is very easy to find a nice park near my house.",
+      "Best of all, the whole neighborhood is connected by these parks and walking trails.",
+      "Along the trail, there are pretty flowers, trees, and a small stream in the middle.",
+      "There are also many benches, so I can rest anytime and enjoy living here."
+    ],
+    "koSentences": [
+      "우리 동네는 주변에 공원이 많아서 매우 푸르고 평화롭다.",
+      "집 근처에서 좋은 공원을 찾는 것이 아주 쉽다.",
+      "무엇보다 가장 좋은 점은, 동네 전체가 이 공원들과 산책로로 연결되어 있다는 것이다.",
+      "산책로를 따라 예쁜 꽃과 나무, 그리고 가운데에는 작은 시냇물이 있다.",
+      "벤치도 많아서 언제든 쉴 수 있고 이곳에 사는 것을 즐기고 있다."
+    ],
+    "vocab": [
+      "감각동사 + 형용사",
+      "balanced : a. 균형 잡힌",
+      "welcoming : a. 환영하는, 따뜻하게 맞이하는",
+      "- 감각동사 : feel, look, sound, seem",
+      "from up there : 저 위에서부터, 높은 곳에서",
+      "lively : 활기찬, 생기 넘치는",
+      "love + 동명사 : 감정을 담은 표현에서 흔히 쓰임"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_6",
+    "category": "집/주거",
+    "title": "본인 집에 생겼던 여러 문제점들 묘사-가전제품 고장",
+    "question": "Have you ever had any indidents at home? What kind of incident was it? Who was involved in the incident? How did you resolve that problem? Tell me everything from the beginning to the end.",
+    "en": "I remember a time when my TV suddenly broke down at home. It happened last winter while I was watching a movie with my wife. Out of nowhere, the screen went black and the sound stopped. It was really stressful because we watch TV almost every day. The next day, I called a repairman. He came over, replaced a few parts, and luckily, it started working again.",
+    "enSentences": [
+      "I remember a time when my TV suddenly broke down at home.",
+      "It happened last winter while I was watching a movie with my wife.",
+      "Out of nowhere, the screen went black and the sound stopped.",
+      "It was really stressful because we watch TV almost every day.",
+      "The next day, I called a repairman.",
+      "He came over, replaced a few parts, and luckily, it started working again."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "incidient : 사건",
+      "move into : 입주하다",
+      "treat : 대하다",
+      "furious : 매우 화가 난, 격분한",
+      "have no other choice but to : ~하는 것 외에는 다른 방법이 없다.",
+      "come over  ~로 들르다.",
+      "out of nowhere : 어디선지 모르게, 아무 데도 없는 곳에서, 갑자기",
+      "frustrating : 불만스러운, 좌절감을 주는",
+      "go black : 눈앞이 캄캄해지다, 의식을 잃다, 화면이 꺼지다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_7",
+    "category": "공원",
+    "title": "공원가기 - 본인이 자주가는 공원",
+    "question": "You indicated in the survey that you like to go to parks. Tell me one of the parks that you often go to. Where is it located? Why do you like to go there?  When and with whom do you go to the park? Tell me everything.",
+    "en": "There are tons of park in my neighborhood. So, It's very easy to find one. I usually go to the park near my house because it's connected to whole neighborhood. Along the trail, there are flowers and trees and, small stream through the middle. There are also benches here and there. So, I can sit down and rest whenever I want",
+    "enSentences": [
+      "There are tons of park in my neighborhood.",
+      "So, It's very easy to find one.",
+      "I usually go to the park near my house because it's connected to whole neighborhood.",
+      "Along the trail, there are flowers and trees and, small stream through the middle.",
+      "There are also benches here and there.",
+      "So, I can sit down and rest whenever I want"
+    ],
+    "koSentences": [
+      "우리 동네에는 공원이 정말 많다.",
+      "그래서 공원 하나를 찾는 것이 매우 쉽다.",
+      "나는 보통 집 근처 공원에 가는데, 동네 전체와 연결되어 있기 때문이다.",
+      "산책로를 따라 꽃과 나무가 있고 가운데를 가로지르는 작은 시냇물이 있다.",
+      "곳곳에 벤치도 놓여 있다.",
+      "그래서 원할 때마다 앉아서 쉴 수 있다."
+    ],
+    "vocab": [
+      "unwind (사람이) 긴자을 풀다, 마음을 편하게 먹다, 쉬다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_8",
+    "category": "공원",
+    "title": "공원가기 - 최근 공원에 갔던 시기 / 본인이 최근에 공원에 가서 한 일 묘사",
+    "question": "When was the last time you went to a park? Who did you go with? What did you do there? Did something special happen while you were there? Tell me everything about the last time you went to the park.",
+    "en": "A few days ago, I went to the park near my house by myself. I wanted to get some exercise and enjoy the fresh air. I walked around the park and admired the tree and seasonal flowers. Then, I sat on a bench for a while and enjoyed the breeze. Nothing special happened, but it was peaceful and relaxing.",
+    "enSentences": [
+      "A few days ago, I went to the park near my house by myself.",
+      "I wanted to get some exercise and enjoy the fresh air.",
+      "I walked around the park and admired the tree and seasonal flowers.",
+      "Then, I sat on a bench for a while and enjoyed the breeze.",
+      "Nothing special happened, but it was peaceful and relaxing."
+    ],
+    "koSentences": [
+      "며칠 전 나는 혼자서 집 근처 공원에 갔다.",
+      "운동을 조금 하고 신선한 공기를 마시고 싶었다.",
+      "공원 주변을 걸으며 나무들과 계절 꽃들을 감상했다.",
+      "그러고 나서 잠시 벤치에 앉아 산들바람을 즐겼다.",
+      "특별한 일은 없었지만 평화롭고 편안한 시간이었다."
+    ],
+    "vocab": [
+      "by myself : 혼자",
+      "admire : 감탄하다, 감상하다, 우러러보다",
+      "Nothing special happened : 특별한 일이 없었다, 별일 없었다.",
+      "for a while : 잠시 동안, 한동안",
+      "for a second : 아주 잠깐 동안, for a moment : 순간 동안, for a long time : 오랫동안",
+      "breeze : 산들바람, 부드러운 바람",
+      "feel refreshed : 상쾌함을 느끼다 (*feel+ 형용사)",
+      "Nothing special happened : 별일 없었다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_9",
+    "category": "공원",
+    "title": "공원가기 - 에피소드(기억에 남는 일) - 우연히 친구 만난 일",
+    "question": "Have you ever experienced any memorable or unforgettable incident at a park? When was it? Who were you with at that moment? Why did it happen? How did you react to it? Tell me why it is so special to you. That's the end of the situation. Do you have special memories related to parks? What happened there? Why is it so memorable? Tell me everything.",
+    "en": "A few months ago, I remember bumping into a friend at a park I was walking alone when I suddenly heard someone call my name. I turned around and saw my friend I hadn't seen in years. We were both surprised and happy to see each other. We talked for a while and caught up on each other's lives. It was really special because it was totally unexpected and reminded me how small the world can be. I still remember it clearly.",
+    "enSentences": [
+      "A few months ago, I remember bumping into a friend at a park",
+      "I was walking alone when I suddenly heard someone call my name.",
+      "I turned around and saw my friend I hadn't seen in years.",
+      "We were both surprised and happy to see each other.",
+      "We talked for a while and caught up on each other's lives.",
+      "It was really special because it was totally unexpected and reminded me how small the world can be.",
+      "I still remember it clearly."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "turn around : (몸이나 머리를)돌리다, 뒤를 돌아보다.",
+      "in years : 몇 년 만에, 오랜만에",
+      "caught up (catch up) : (못 만났던 동안의 소식나 상활을) 서로 나누나, 근황을 이야기하다, 따라 잡다.",
+      "→ catch up on + 명사(근황, 뉴스 등)",
+      "remind + 사람 + how + 형용사 + 주어 + 동사 : 누군가에게 ~가 얼마나 ~한지를 상기시켜줬다.",
+      "see, watch, hear, feel, notice, listen to, observe, smell (지각동사)",
+      "- 지각동사 + 사람/대상 + 동사원형"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_10",
+    "category": "공원",
+    "title": "롤플레이 공원가기 - 친구가 공원에 가자고하는 상황 질문하기",
+    "question": "I'd like to give you a situation and act it out. Your friend wants to go to the park with you. Call your friend and ask him three to four questions about the meeting.",
+    "en": "Hi, this is Sean, I'm calling because I have a few questions about the park we're planning to go to this weekend. First of all, how are you planning to get there? If you don't have a ride, feel free to tell me so that I can pick you up. Second, is there any good place to eat nearby? If not, why don't we pack a picnic so we can enjoy it at the park? Lastly, what would you like to do when we get there? I'm so into playing badminton these days, and if you don't mind, I'd like to play with you. Let me know what you think when you get a chance. Give me a call back.",
+    "enSentences": [
+      "Hi, this is Sean, I'm calling because I have a few questions about the park we're planning to go to this weekend.",
+      "First of all, how are you planning to get there?",
+      "If you don't have a ride, feel free to tell me so that I can pick you up.",
+      "Second, is there any good place to eat nearby?",
+      "If not, why don't we pack a picnic so we can enjoy it at the park?",
+      "Lastly, what would you like to do when we get there?",
+      "I'm so into playing badminton these days, and if you don't mind, I'd like to play with you.",
+      "Let me know what you think when you get a chance.",
+      "Give me a call back."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "plan to do : ~하기로 계획하다",
+      "comfy sneakers : 편한 운동화",
+      "if you don't mind 너가 괜찮다면",
+      "by the time : ~할 때쯤",
+      "if not : 그렇지 않다면, 아니라면 (조건 대체, 상황 전환, 대안 제시)"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_11",
+    "category": "공원",
+    "title": "롤플레이 공원가기 - 가기로 했던 공원이 문을 닫은 상황에서 해결책 제시하기",
+    "question": "There is a problem I need you to resolve. The park that you and your friend were going to visit will colse on that day. Call your friend, explain the situation. And give him/her two to three alternatives.",
+    "en": "Hi, this is Sean again, and I have some bad news. I just found out that the park we're supposed to visit this weekend will be closed. It's currently being renovated and it will re-open next month. But I have a few alternatives! Why don't we visit another park called Central Park? Or we could try indoor activities like bowling or rock climbing. I also checked the weather forecast, and there is a possibility of rain. Let me know what you think. Give me a call back!",
+    "enSentences": [
+      "Hi, this is Sean again, and I have some bad news.",
+      "I just found out that the park we're supposed to visit this weekend will be closed.",
+      "It's currently being renovated and it will re-open next month.",
+      "But I have a few alternatives!",
+      "Why don't we visit another park called Central Park? Or we could try indoor activities like bowling or rock climbing.",
+      "I also checked the weather forecast, and there is a possibility of rain.",
+      "Let me know what you think. Give me a call back!"
+    ],
+    "koSentences": [],
+    "vocab": [
+      "be supposed to to : ~하기로 되어 있다.",
+      "find out (무언가를) 알아내다, 발견하다, 알게되다. (*find out + that + 주어 + 동사 / 명사, 정보 / how,what,when)",
+      "renovate : 보수하다, 수리하다.",
+      "in terms of : ~면에서",
+      "a possibility of : ~의 가능성",
+      "alternative : 대안책 [얼-털-너티브]",
+      "indoor activities :실내 활동",
+      "be being + 과거분사 : 지금 ~되는 중이다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_12",
+    "category": "영화",
+    "title": "좋아하는 영화 장르, 영화배우 묘사, 이유",
+    "question": "You indicated in the survey that you like to watch movies. What kind of movies do you like to watch the most? Why do you like it? Tell me in detail. Tell me about what kind of TV shows or movies you like to watch. Why do you enjoy them the most?",
+    "en": "I'm not very picky about movie and enjoy many different genres. but, out of all the genres, my all-time favorite is comedy. Especially, I really love movies with Jim Carrey. They're so funny that they always crack me up. Also, The storylines are very simple, easy to follow, and not violent. That is why anyone can watch and enjoy his movies. and I hope he continues to become even more popular around the world.",
+    "enSentences": [
+      "I'm not very picky about movie and enjoy many different genres.",
+      "but, out of all the genres, my all-time favorite is comedy.",
+      "Especially, I really love movies with Jim Carrey.",
+      "They're so funny that they always crack me up.",
+      "Also, The storylines are very simple, easy to follow, and not violent.",
+      "That is why anyone can watch and enjoy his movies.",
+      "and I hope he continues to become even more popular around the world."
+    ],
+    "koSentences": [
+      "나는 영화를 크게 가리지 않고 다양한 장르를 즐긴다.",
+      "하지만 모든 장르 중에서 내가 제일 좋아하는 것은 코미디이다.",
+      "특히 짐 캐리가 나오는 영화를 정말 좋아한다.",
+      "그의 영화는 너무 웃겨서 항상 나를 배꼽 빠지게 만든다.",
+      "또한 줄거리가 매우 단순하고 따라가기 쉬우며 폭력적이지 않다.",
+      "그것이 누구나 그의 영화를 보고 즐길 수 있는 이유이다.",
+      "그리고 그가 전 세계적으로 계속 더 인기를 얻기를 바란다."
+    ],
+    "vocab": [
+      "cruel[크루얼] : 잔혹한, 무자비한, 비인간적인, 피비린내 나는",
+      "twist : 반전",
+      "hilarious [힐레어리어스] : 아주 우스운",
+      "crack me up : 웃겨 죽겠다.",
+      "violent[바이얼런트] : 폭력적",
+      "all-time favorite : 지금까지 중 가장 좋아하는",
+      "easy to + 동사 : ~하기 쉬운 (to 부정사)",
+      "so  ~ that ~ : 너무 ~ 해서 ~하다 (강조 구문)",
+      "anyone : 누구나",
+      "entertaining : 재미 있는, 즐거움을 주는",
+      "Especially [이-스페-셜-리]"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_13",
+    "category": "영화",
+    "title": "최근에 영화 보러 가서 전후에 한 일들 묘사",
+    "question": "Can you describe the most recent time you went to the movies? What did you do? Who did you go with? When did you go? Did anything special happen there? Tell me everything about the last time you went to the movies. Describe your typical routine when you watch TV or a movie. What do you do before, during and after watching it? Tell me in detail from the beginning to the end.",
+    "en": "A few weeks ago, I went to a movie theater near my house with my wife. The theater was clean and had great facilities, so I really liked it. I went to see a movie called \"The Marvels.\" Before the movie, I did some shopping and had lunch together. After the movie, we went to a nice pub and had a few drinks. It was great day, and I really enjoyed spending time with my wife.",
+    "enSentences": [
+      "A few weeks ago, I went to a movie theater near my house with my wife.",
+      "The theater was clean and had great facilities, so I really liked it.",
+      "I went to see a movie called \"The Marvels.\"",
+      "Before the movie, I did some shopping and had lunch together.",
+      "After the movie, we went to a nice pub and had a few drinks.",
+      "It was great day, and I really enjoyed spending time with my wife."
+    ],
+    "koSentences": [
+      "몇 주 전에 아내와 함께 집 근처 영화관에 갔다.",
+      "영화관이 깨끗하고 시설이 훌륭해서 정말 마음에 들었다.",
+      "나는 '더 마블스'라는 영화를 보러 갔다.",
+      "영화를 보기 전에 함께 쇼핑을 조금 하고 점심을 먹었다.",
+      "영화를 본 후에는 분위기 좋은 펍에 가서 술을 몇 잔 마셨다.",
+      "멋진 하루였고, 아내와 함께 시간을 보내서 정말 즐거웠다."
+    ],
+    "vocab": [
+      "typical : 1. 전형적인, 대표적인, 2. 보통의, 일반적인, 3. 늘하는 식의"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_14",
+    "category": "영화",
+    "title": "가장 기억에 남는 최근 영화 묘사",
+    "question": "Do you have a TV show or movie that was especially unforgettable in your memory? What kind of TV show or movie was it? Who appeared in that show or movie? Why is it still fresh in your memory? Give me all the details.",
+    "en": "These days, I rarely go to movie theaters because I watch movies on Netflix at home. So today, I want to talk about my all-time favorite movie, \"The Truman Show.\" It is about a man whose whole life is a fake TV show. When I watched it as a kid, the story was very shocking to me. Even now, I sometimes wonder if my life is like \"The Truman Show.\" It is still fresh in my memory, and it is the best movie ever.",
+    "enSentences": [
+      "These days, I rarely go to movie theaters because I watch movies on Netflix at home.",
+      "So today, I want to talk about my all-time favorite movie, \"The Truman Show.\"",
+      "It is about a man whose whole life is a fake TV show.",
+      "When I watched it as a kid, the story was very shocking to me.",
+      "Even now, I sometimes wonder if my life is like \"The Truman Show.\"",
+      "It is still fresh in my memory, and it is the best movie ever."
+    ],
+    "koSentences": [
+      "요즘에는 집에서 넷플릭스로 영화를 보기 때문에 영화관에 거의 가지 않는다.",
+      "그래서 오늘은 내 인생 최고의 영화인 '트루먼 쇼'에 대해 이야기하고 싶다.",
+      "그것은 자신의 삶 전체가 가짜 TV 쇼인 한 남자에 관한 이야기이다.",
+      "어릴 때 그것을 봤을 때, 그 이야기가 나에게 매우 충격적이었다.",
+      "지금도 가끔 내 삶이 '트루먼 쇼' 같지는 않을까 궁금해진다.",
+      "여전히 내 기억 속에 생생하며, 역대 최고의 영화이다."
+    ],
+    "vocab": [
+      "intense : 1. 극심한, 강렬한, 2. 치열한, 3. 열정적인, 진지한",
+      "emotional : 1. 정서의, 감정의, 2. 감정을자극하는, 3. 감정적인"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_15",
+    "category": "영화",
+    "title": "롤플레이 - 영화 보기",
+    "question": "I'd like to give you a situation to act out. Let's suppose one of your friends has just told you about a new movie that sounds interesting. Ask your friend three or four questions about the movie.",
+    "en": "Oh really? What's the movie about? Who are the main actors? Is it a comedy or something more serious? Where did you watch it?",
+    "enSentences": [
+      "Oh really?",
+      "What's the movie about?",
+      "Who are the main actors?",
+      "Is it a comedy or something more serious?",
+      "Where did you watch it?"
+    ],
+    "koSentences": [],
+    "vocab": [
+      "Let's suppose : ~라고 가정해보자 (Let us suppose)",
+      "has just told you : 막 너에게 말했다. (현재완료 시제)",
+      "has told : 말해줬다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_16",
+    "category": "영화",
+    "title": "롤플레이 - 영화 보기",
+    "question": "I'm sorry, but there's a problem I need you to resolve. You and your friend are at the theater to watch the movie. However, the movie is so boring that you want to leave. Explain the whole situation to your friend and suggest two to there alternatives.",
+    "en": "Hey, I'm really sorry, but I have a bit of a problem. This movie is honestly so boring, I don't think I can sit through the whole thing. I know we were both excited, but it's not what I expected at all. How about we leave now and grab some coffee instead? Or we could go for a walk and maybe watch a different movie later. If you really want to stay, I'm okay with that too, but I just wanted to be honest with you. What do you think?",
+    "enSentences": [
+      "Hey, I'm really sorry, but I have a bit of a problem.",
+      "This movie is honestly so boring, I don't think I can sit through the whole thing.",
+      "I know we were both excited, but it's not what I expected at all.",
+      "How about we leave now and grab some coffee instead?",
+      "Or we could go for a walk and maybe watch a different movie later.",
+      "If you really want to stay, I'm okay with that too, but I just wanted to be honest with you.",
+      "What do you think?"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_17",
+    "category": "영화",
+    "title": "롤플레이 - 영화 보기",
+    "question": "That's the end of the situation. I'd Like to ask you if you've ever been in the same situation where you wanted to levave the theater because the movie you were watching was too boring. If so, what did you do? Did you finish the whole movie or just leave? Tell me all the details.",
+    "en": "Yes, I've been in that situation before. I once watched a movie that looked great in the trailer, but it was super boring. After about 30 minutes, I started checking my phone because I was so uninterested. Eventually, I just left the theater and went to a nearby café instead. It was disappointing, but I didn't want to waste more time.",
+    "enSentences": [
+      "Yes, I've been in that situation before.",
+      "I once watched a movie that looked great in the trailer, but it was super boring.",
+      "After about 30 minutes, I started checking my phone because I was so uninterested.",
+      "Eventually, I just left the theater and went to a nearby café instead.",
+      "It was disappointing, but I didn't want to waste more time."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "trailer : 예고편"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_18",
+    "category": "음악",
+    "title": "좋아하는 음악 장르, 좋아 하는 가수 - IU",
+    "question": "You indicated in the survey that you enjoy listening to music. What kind of music do you listen to? Do you have any favorite musician or composer? Tell me everything about the reason why you like him or her. You indicated in the survey that you enjoy listening to music. Can you please tell me about your favorite musician or genre of music? Why? Tell me in as much detail as possible.",
+    "en": "I'm not very picky about music and enjoy many different genres. but out of all singers, my absolute favorite is IU She is well-known in Korea and has released many hit songs. One of my all-time favorites is \"Good Day\",which has an upbeat tempo and cheerful mood. I really like her unique voice and singing style. and I hope she continues to become even more popular around the world.",
+    "enSentences": [
+      "I'm not very picky about music and enjoy many different genres.",
+      "but out of all singers, my absolute favorite is IU",
+      "She is well-known in Korea and has released many hit songs.",
+      "One of my all-time favorites is \"Good Day\",which has an upbeat tempo and cheerful mood.",
+      "I really like her unique voice and singing style.",
+      "and I hope she continues to become even more popular around the world."
+    ],
+    "koSentences": [
+      "나는 음악을 크게 가리지 않고 다양한 장르를 즐긴다.",
+      "하지만 모든 가수 중에서 내가 가장 좋아하는 가수는 아이유(IU)이다.",
+      "그녀는 한국에서 잘 알려져 있고 많은 히트곡을 발표했다.",
+      "내가 가장 좋아하는 곡 중 하나는 경쾌한 템포와 밝은 분위기를 가진 '좋은 날'이다.",
+      "나는 그녀의 독특한 목소리와 창법을 정말 좋아한다.",
+      "그리고 그녀가 전 세계적으로 계속 더 유명해지기를 바란다."
+    ],
+    "vocab": [
+      "indicate that ~ : ~라고 밝히다, 언급하다",
+      "genre [쟝르] : 장르, 유형, 형식",
+      "picky : a. 까다로운, 지나치게 꼼꼼한, (특히 사람이나 물건을 고를 때) 아주 세심하게 구분하는"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_19",
+    "category": "음악",
+    "title": "음악에 처음 관심을 갖게 된 계기, 취향 변화",
+    "question": "Can you tell me how you got interested in listening to music? When did you first start listening to music? Was there any person who made you interested in music? What made you start showing interest in music? Tastes in music can change as you age. Tell me how you first became interested in music and how your taste has changed since you were little.",
+    "en": "I first became interested in music when I was about 8 or 9 years old. At that time, I used to listen to songs by a Korean pop group called g.o.d. My older sister was a big fan, so I often heard their songs at home a lot. My favorite song was called \"Road.\"which has the emotional lyrics and the peaceful mood. I remember listening to it over and over again. Now, I'm not very picky about music, and I enjoy many different genres. Sometimes, I like to listen to classical music.",
+    "enSentences": [
+      "I first became interested in music when I was about 8 or 9 years old.",
+      "At that time, I used to listen to songs by a Korean pop group called g.o.d.",
+      "My older sister was a big fan, so I often heard their songs at home a lot.",
+      "My favorite song was called \"Road.\"which has the emotional lyrics and the peaceful mood.",
+      "I remember listening to it over and over again.",
+      "Now, I'm not very picky about music, and I enjoy many different genres.",
+      "Sometimes, I like to listen to classical music."
+    ],
+    "koSentences": [
+      "나는 8살이나 9살 무렵에 처음 음악에 관심을 갖게 되었다.",
+      "그때 나는 g.o.d라는 한국 팝 그룹의 노래를 듣곤 했다.",
+      "누나가 열렬한 팬이어서 집에서 그들의 노래를 자주 많이 들었다.",
+      "내가 가장 좋아하던 노래는 감성적인 가사와 평화로운 분위기의 '길'이었다.",
+      "그 노래를 몇 번이고 반복해서 들었던 기억이 난다.",
+      "지금은 음악을 크게 가리지 않고 다양한 장르를 즐긴다.",
+      "가끔은 클래식 음악 듣는 것도 좋아한다."
+    ],
+    "vocab": [
+      "stood out to me : 내 눈에 띄었다, 인상 깊었다.",
+      "What made you ~ : 무엇이 너를 ~하게 만들었니?",
+      "lyrics [리릭스] : 노래의 가사",
+      "start showing interest : 흥미를 보이기 시작하다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_20",
+    "category": "음악",
+    "title": "음악을 언제 어디서 듣는지, 왜 듣는지",
+    "question": "I'd like to know how you enjoy music. When do you usually listen to music? Where do you normally go to enjoy listening to music? Do you attend a concert? Or do you go to some places to enjoy live music? Tell me everything about the way you listen to music. I'd like to know how you enjoy listening to music. Do you usually go somewhere to listen to music? Mostly when do you listen to music? Is there anything that you specifically do to enjoy music? Tell me everything. There are many different gadgets people use to listen to music. Tell me what devices people in your country use to listen to music.",
+    "en": "Music is a big part of my life, and I enjoy it pretty much anytime, anywhere. These days, I usually listen to music on my smartphone with wireless earphones. I often listen to music when I walk, drive, or study. It helps me relax and focus. Usually, I listen to music at home or in my car. Sometimes, I also go to concerts when my favorite singer has a show. Personally, I like listening to music alone because I can focus on the music.",
+    "enSentences": [
+      "Music is a big part of my life, and I enjoy it pretty much anytime, anywhere.",
+      "These days, I usually listen to music on my smartphone with wireless earphones.",
+      "I often listen to music when I walk, drive, or study. It helps me relax and focus.",
+      "Usually, I listen to music at home or in my car.",
+      "Sometimes, I also go to concerts when my favorite singer has a show.",
+      "Personally, I like listening to music alone because I can focus on the music."
+    ],
+    "koSentences": [
+      "음악은 내 삶의 큰 부분이고, 거의 언제 어디서나 음악을 즐긴다.",
+      "요즘에는 주로 무선 이어폰을 끼고 스마트폰으로 음악을 듣는다.",
+      "걷거나, 운전하거나, 공부할 때 음악을 자주 듣는다.",
+      "그것은 내가 긴장을 풀고 집중하는 데 도움을 준다.",
+      "보통 집이나 차 안에서 음악을 듣는다.",
+      "가끔 내가 좋아하는 가수가 공연을 할 때 콘서트에도 간다.",
+      "개인적으로는 음악에 집중할 수 있어서 혼자 듣는 것을 좋아한다."
+    ],
+    "vocab": [
+      "make time go by : 시간이 지나가게 만든다. // go by faster : 더 빠르게 지나가다 // go by : (시간이)지나가다",
+      "I'd like to / I would like to : ~하고 싶다",
+      "the way you listen to music = how you listen to music",
+      "keep + 목적어 + 형용사 : 목적어를 형용사하게 만들다/유지하다/해주다",
+      "perform : 공연하다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_21",
+    "category": "음악",
+    "title": "라이브 음악 들었던 경험(콘서트, 라이브 카페)",
+    "question": "Tell me about 라이브 음악 들었던 경험(콘서트, 라이브 카페).",
+    "en": "Recently, I went to a concert with my friend. It was a concert by a famous classical guitarist There were so many fans because all the tickets were sold out. The hall was very quiet, and everyone was deeply focused on the music. I loved the warm and peaceful guitar sound, and I had a great time. For me, it was the best concert ever because It was worth the money I spent",
+    "enSentences": [
+      "Recently, I went to a concert with my friend.",
+      "It was a concert by a famous classical guitarist",
+      "There were so many fans because all the tickets were sold out.",
+      "The hall was very quiet, and everyone was deeply focused on the music.",
+      "I loved the warm and peaceful guitar sound, and I had a great time.",
+      "For me, it was the best concert ever because It was worth the money I spent"
+    ],
+    "koSentences": [
+      "최근에 친구와 함께 콘서트에 갔다.",
+      "유명한 클래식 기타리스트의 콘서트였다.",
+      "모든 티켓이 매진될 정도로 팬들이 정말 많았다.",
+      "공연장은 매우 조용했고 모두가 음악에 깊이 집중했다.",
+      "나는 따뜻하고 평화로운 기타 소리가 너무 좋았고 즐거운 시간을 보냈다.",
+      "나에게 그 공연은 내가 쓴 돈의 가치가 충분했던 역대 최고의 콘서트였다."
+    ],
+    "vocab": [
+      "venue : 행사나 공연, 모임이 열리는 장소",
+      "sang along (sing along의 과거형) : (노래를) 따라 불렀다.",
+      "be packed : 가득차다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_22",
+    "category": "음악",
+    "title": "음악 감상 - 좋아하는 장르 비교",
+    "question": "Choose two genres of music or composers you like and talk about similarities and differences between those two.",
+    "en": "I like ballad music because it's emotional and calming, with beautiful melodies and meaningful lyrics. On the other hand, I don't enjoy rap since it's too fast and sometimes feels aggressive. Both genres express emotions, but ballads usually have soft vocals, while rap focuses more on rhythm and flow. Personally, ballads are more my style and help me relax.",
+    "enSentences": [
+      "I like ballad music because it's emotional and calming, with beautiful melodies and meaningful lyrics.",
+      "On the other hand, I don't enjoy rap since it's too fast and sometimes feels aggressive.",
+      "Both genres express emotions, but ballads usually have soft vocals, while rap focuses more on rhythm and flow.",
+      "Personally, ballads are more my style and help me relax."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_23",
+    "category": "쇼핑",
+    "title": "본인의 쇼핑 습관/장소 묘사",
+    "question": "You indicated in the survey that you like shopping. Where do you go shopping? When do you usually shop? Is there any particular routine you follow when you shop? Tell me everything.",
+    "en": "I like shopping, and I usually go to department stores or outlet malls. I also enjoy shopping online because it's very convenient. I often shop on weekends or after work when I have free time. When I shop online, I compare prices and check for reviews before buying. I usually buy clothes, electronics, or something I need at home. I also try to use coupons or look for discounts to save money. Overall, I enjoy shopping because it's fun and relaxing for me.",
+    "enSentences": [
+      "I like shopping, and I usually go to department stores or outlet malls.",
+      "I also enjoy shopping online because it's very convenient.",
+      "I often shop on weekends or after work when I have free time.",
+      "When I shop online, I compare prices and check for reviews before buying.",
+      "I usually buy clothes, electronics, or something I need at home.",
+      "I also try to use coupons or look for discounts to save money.",
+      "Overall, I enjoy shopping because it's fun and relaxing for me."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_24",
+    "category": "쇼핑",
+    "title": "최근 쇼핑한 경험 묘사",
+    "question": "Please tell me about your shopping experience when you were young. Where did you go to shop? Who did you go with? Did you buy anything? Did something happen while you were shopping? Tell me in as much detail as possible.",
+    "en": "When I was young, I used to go shopping with my mom every weekend. We went to a traditional market near our home. I usually bought a small toy or some snacks there. Actually, I do not remember a special event from that time. These days, the market looks a little different when I pass by. Still, it always reminds me of happy memories with my mom.",
+    "enSentences": [
+      "When I was young, I used to go shopping with my mom every weekend.",
+      "We went to a traditional market near our home.",
+      "I usually bought a small toy or some snacks there.",
+      "Actually, I do not remember a special event from that time.",
+      "These days, the market looks a little different when I pass by.",
+      "Still, it always reminds me of happy memories with my mom."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_25",
+    "category": "쇼핑",
+    "title": "본인이 쇼핑 중 겪었던 문제들 묘사",
+    "question": "Have you experienced any unforgettable event while shopping? What exactly happened? Was there a problem? If so, how did you resolve it? Were you with someone at that moment? Tell me everything from the beginning till the end",
+    "en": "I remember when I went shopping for some shoes. I saw a pair of running shoes that I really liked. But the store didn't have my size, so I couldn't buy them. Fortunately, the staff helped me check if other store had them in stock, so I ordered a pair and received them a few days later. When they finally arrived, they fit perfectly, and I was so happy with my purchase.",
+    "enSentences": [
+      "I remember when I went shopping for some shoes.",
+      "I saw a pair of running shoes that I really liked.",
+      "But the store didn't have my size, so I couldn't buy them.",
+      "Fortunately, the staff helped me check if other store had them in stock, so I ordered a pair and received them a few days later.",
+      "When they finally arrived, they fit perfectly, and I was so happy with my purchase."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_26",
+    "category": "쇼핑",
+    "title": "롤플레잉 - 문제 해결 (상점에 세일 사실을 알았을 때, 질문 하기)",
+    "question": "Tell me about 롤플레잉 - 문제 해결 (상점에 세일 사실을 알았을 때, 질문 하기).",
+    "en": "Hi there! I was passing by and noticed the sale sign in the display window. But the sign didn't have many details, so I came in to ask a few questions. Which models does the discount apply to? Does the discount include these new running shoes over here? Also, how long will this sale last? Thanks for your help!",
+    "enSentences": [
+      "Hi there! I was passing by and noticed the sale sign in the display window.",
+      "But the sign didn't have many details, so I came in to ask a few questions.",
+      "Which models does the discount apply to?",
+      "Does the discount include these new running shoes over here?",
+      "Also, how long will this sale last?",
+      "Thanks for your help!"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_27",
+    "category": "쇼핑",
+    "title": "롤플레잉 - 문제해결 (구매한 물건의 문제 발생 및 대안 제시",
+    "question": "Tell me about 롤플레잉 - 문제해결 (구매한 물건의 문제 발생 및 대안 제시.",
+    "en": "Hi, I bought a T-shirt at your store an hour ago, but I found a big problem with it. There is a small stain on the back. So, I need to replace the T-shirt right away. Do you have the same one in stock? If you don't have the same T-shirt, I can exchange it for a jacket. I know the jacket is more expensive, and I'm willing to pay the extra cost. Could you check the inventory for me? Thank you!",
+    "enSentences": [
+      "Hi, I bought a T-shirt at your store an hour ago, but I found a big problem with it.",
+      "There is a small stain on the back.",
+      "So, I need to replace the T-shirt right away.",
+      "Do you have the same one in stock?",
+      "If you don't have the same T-shirt, I can exchange it for a jacket.",
+      "I know the jacket is more expensive, and I'm willing to pay the extra cost.",
+      "Could you check the inventory for me? Thank you!"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_28",
+    "category": "쇼핑",
+    "title": "롤플레잉 - 나의 최근 쇼핑 경험에 대해 질문하라",
+    "question": "Tell me about 롤플레잉 - 나의 최근 쇼핑 경험에 대해 질문하라.",
+    "en": "First, what kind of things did you buy? Next, where was the shopping mall? How did you get there? Did you drive or walk? Also, who did you go with? Did you go with your friends? Last of all, what else did you do there? Did you have a good time?",
+    "enSentences": [
+      "First, what kind of things did you buy?",
+      "Next, where was the shopping mall?",
+      "How did you get there?",
+      "Did you drive or walk?",
+      "Also, who did you go with?",
+      "Did you go with your friends?",
+      "Last of all, what else did you do there?",
+      "Did you have a good time?"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_29",
+    "category": "국내여행·바다",
+    "title": "가장 좋아하는 해변 묘사",
+    "question": "You indicated in the survey that you like to travel domestically. Which place in your country is your favorite? Why do you like that place? Tell me in detail. You mentioned in the survey that you like to go on domestic trips. Out of all the places you've been to, where is your favorite place? Why is it your number one place? Give me details.",
+    "en": "I like to go to the beach in the summer, and my favorite is Gyeongpo Beach. It's on the east coast of Korea and famous for its sunrise and long sandy shore. Many people visit there during the summer holidays. Near the beach, you can ride bikes, walk around the lake, and visit nice cafes. There are also many good restaurants nearby. It's always full of energy, so I really love visiting Gyeongpo Beach.",
+    "enSentences": [
+      "I like to go to the beach in the summer, and my favorite is Gyeongpo Beach.",
+      "It's on the east coast of Korea and famous for its sunrise and long sandy shore.",
+      "Many people visit there during the summer holidays.",
+      "Near the beach, you can ride bikes, walk around the lake, and visit nice cafes.",
+      "There are also many good restaurants nearby.",
+      "It's always full of energy, so I really love visiting Gyeongpo Beach."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "shore (쇼어r) : 기슭, 해안[해변], 호숫가",
+      "sunrise : 일출",
+      "full of energy : 에너지가 넘치는"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_30",
+    "category": "국내여행·바다",
+    "title": "해변에 가서 하는 활동 묘사",
+    "question": "You indicated in the survey that you like going to beaches. What do you usually do when you go to the beach? Who do you go with, and what is your favorite activity there? Describee a typical day at the beach from start to finish in detail.",
+    "en": "When I go to the beach, I like to swim in the ocean and play with the sand. I always put on sunblock to protect my skin. I also enjoy eating fresh and tasty seafood. In the evening, I usually have a barbeque at my cabin. At night, I like to take a walk along the beach and breathe the fresh air. So, these are the things I do when I go to the beach.",
+    "enSentences": [
+      "When I go to the beach, I like to swim in the ocean and play with the sand.",
+      "I always put on sunblock to protect my skin.",
+      "I also enjoy eating fresh and tasty seafood.",
+      "In the evening, I usually have a barbeque at my cabin.",
+      "At night, I like to take a walk along the beach and breathe the fresh air.",
+      "So, these are the things I do when I go to the beach."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "make + 목적어 + 동사원형 : ~를 ~하게 하다.",
+      "숙소 모음 : cabin, resort, rental cottage, accommodation"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_31",
+    "category": "국내여행·바다",
+    "title": "여행 전 하는 행동",
+    "question": "People should definitely prepare things for their trips. I'd like to know what you typically do before you go on trips. What do you do before going on a trip? Tell me everything you do before traveling in detail.",
+    "en": "Before I go on a trip, I check the weather and pack my clothes. If I stay at a beach hotel, I bring swimwear, sunscreen and sunglasses I also pack my phone charger, earphones, and some snacks. Of course, I double-check my ID and hotel reservation. The day before, I clean my room a little so I can come back to a clean space. On the day of the trip, I leave early and feel super excited.",
+    "enSentences": [
+      "Before I go on a trip, I check the weather and pack my clothes.",
+      "If I stay at a beach hotel, I bring swimwear, sunscreen and sunglasses",
+      "I also pack my phone charger, earphones, and some snacks.",
+      "Of course, I double-check my ID and hotel reservation.",
+      "The day before, I clean my room a little so I can come back to a clean space.",
+      "On the day of the trip, I leave early and feel super excited."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "come back to +장소 : ~로 돌아가다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_32",
+    "category": "국내여행·바다",
+    "title": "롤플레이-국내여행 관련 질문",
+    "question": "I also like traveling. Please ask me three or four questions about a trip that I took.",
+    "en": "Where did you go on your most recent trip? What did you enjoy the most about that trip? Did you try any local food there? What was it like? Would you recommend that place to others? Why or why not? Please tell me all about it!",
+    "enSentences": [
+      "Where did you go on your most recent trip?",
+      "What did you enjoy the most about that trip?",
+      "Did you try any local food there? What was it like?",
+      "Would you recommend that place to others? Why or why not?",
+      "Please tell me all about it!"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_33",
+    "category": "카페",
+    "title": "동네 커피숍들 묘사",
+    "question": "Tell me about 동네 커피숍들 묘사.",
+    "en": "There are tons of cafes in Korea, and they are almost everywhere these days. Personally, I usually go to the cafe near my house because I really like the overall vibe. It's a nice place that serves different kinds of drinks. Plus, I really enjoy their food and desserts. I'm a regular there, and the staff even recognize me. So, that's the cafe I go to the most.",
+    "enSentences": [
+      "There are tons of cafes in Korea, and they are almost everywhere these days.",
+      "Personally, I usually go to the cafe near my house because I really like the overall vibe.",
+      "It's a nice place that serves different kinds of drinks.",
+      "Plus, I really enjoy their food and desserts.",
+      "I'm a regular there, and the staff even recognize me.",
+      "So, that's the cafe I go to the most."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "sometime : 언젠가",
+      "recognize : 알아보다",
+      "sometimes : 가끔, 때때로"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_34",
+    "category": "카페",
+    "title": "커피숍에서 본인이 주로 하는 일",
+    "question": "You indicated in the survey that you like to go to coffee shops. Tell me about the coffee shop that you go to often. Who do you go there with? When do you normally go there? What do you do there? Where is it located? Tell me everything.",
+    "en": "I usually go to the cafe to hang out with my wife, but sometimes I go alone to relax or study. I often get an iced americano, and my wife orders a latte. We drink coffee, eat some cake and read books together. I really like the atmosphere because it's cozy and not too noisy. So, that's how I usually spend my time at my go-to café.",
+    "enSentences": [
+      "I usually go to the cafe to hang out with my wife, but sometimes I go alone to relax or study.",
+      "I often get an iced americano, and my wife orders a latte.",
+      "We drink coffee, eat some cake and read books together.",
+      "I really like the atmosphere because it's cozy and not too noisy.",
+      "So, that's how I usually spend my time at my go-to café."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "on weekends (반복적인) 주말마다",
+      "on the weekends 이번 주말에 / 주말에",
+      "most often 가장 자주"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_35",
+    "category": "카페",
+    "title": "에피소드",
+    "question": "Sometimes, unexpected things could happen at coffee shops. What was the most memorable event that you had at a coffee shop? When did it happen? What happened? Why is it memorable? Tell me everything from the beginning.",
+    "en": "A few months ago, I remember bumping into a friend at the café. I was drinking coffee alone when I suddenly heard someone call my name. I turned around and saw my friend I hadn't seen in years. We were both surprised and happy to see each other We talked for a while and caught up on each other's lives. It was really special because it was totally unexpected and reminded me how small the world can be. I still remember it clearly.",
+    "enSentences": [
+      "A few months ago, I remember bumping into a friend at the café.",
+      "I was drinking coffee alone when I suddenly heard someone call my name.",
+      "I turned around and saw my friend I hadn't seen in years.",
+      "We were both surprised and happy to see each other",
+      "We talked for a while and caught up on each other's lives.",
+      "It was really special because it was totally unexpected and reminded me how small the world can be.",
+      "I still remember it clearly."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "remember ~ ing (과거에) 했던 것을 기억하다",
+      "remember to V : (앞으로)해야할 것을 기억하다.",
+      "for a while 잠시 동안",
+      "in years. 몇년동안 / 정말 오랬동안",
+      "trun around 뒤로 돌다 / 돌아서다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_36",
+    "category": "카페",
+    "title": "과거와 현재의 커피숍 비교",
+    "question": "There are many differences between coffee shops now and in the past. What has changed the most? Is it the design? Give me as many details as possible.",
+    "en": "There are many differences between coffee shops now and in the past. In the past, most cafes were very simple and mainly focused on just serving coffee. These days, many cafes have stylish designs with unique themes, like libraries or cozy living rooms. They also offer a wider variety of food, including desserts and light meals. I think the biggest change is that cafes are now places to study, work, or hang out. People go there for the atmosphere and the experience, not only for the drinks.",
+    "enSentences": [
+      "There are many differences between coffee shops now and in the past.",
+      "In the past, most cafes were very simple and mainly focused on just serving coffee.",
+      "These days, many cafes have stylish designs with unique themes, like libraries or cozy living rooms.",
+      "They also offer a wider variety of food, including desserts and light meals.",
+      "I think the biggest change is that cafes are now places to study, work, or hang out.",
+      "People go there for the atmosphere and the experience, not only for the drinks."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "in the past 과거에 / 예전에는",
+      "wider 더 넓은 / 더 크게",
+      "variety of 다얀한"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_37",
+    "category": "술집·바",
+    "title": "본인이 자주가는 술집 묘사",
+    "question": "Tell me about 본인이 자주가는 술집 묘사.",
+    "en": "There are tons of bars in Korea, and they are almost everywhere these days. Personally, I usually go to the pub near my house because I really like the overall vibe. It's a nice place that serves different kinds of beer. Plus, I really enjoy their food and snacks. I'm a regular there, and the staff even recognize me. So, that's the pub I go to the most.",
+    "enSentences": [
+      "There are tons of bars in Korea, and they are almost everywhere these days.",
+      "Personally, I usually go to the pub near my house because I really like the overall vibe.",
+      "It's a nice place that serves different kinds of beer.",
+      "Plus, I really enjoy their food and snacks.",
+      "I'm a regular there, and the staff even recognize me.",
+      "So, that's the pub I go to the most."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "Different kinds of ~ : 다양한 종류의 ~",
+      "That's what ~ looks like : 그것은 ~처럼 생겼다",
+      "I'm a regular there : 나는 그곳의 단골이다",
+      "various type of ~ : 다양한 종류의 ~"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_38",
+    "category": "술집·바",
+    "title": "술집에 주로 언제, 왜 가는지 - 각종 모임 설명",
+    "question": "Tell me about 술집에 주로 언제, 왜 가는지 - 각종 모임 설명.",
+    "en": "I usually go to the pub to hang out with my wife, but sometimes I go alone to relax. I often get some beer, and my wife orders soju. We have a some drinks, eat some snacks, and talk together. I really like the atmosphere because it's cozy and not too noisy. So, that's how I usually spend my time at my go-to pub.",
+    "enSentences": [
+      "I usually go to the pub to hang out with my wife, but sometimes I go alone to relax.",
+      "I often get some beer, and my wife orders soju.",
+      "We have a some drinks, eat some snacks, and talk together.",
+      "I really like the atmosphere because it's cozy and not too noisy.",
+      "So, that's how I usually spend my time at my go-to pub."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "Special occasions : 특별한 날, 특별한 행사",
+      "hang out with ~와 시간을 보내다",
+      "Get closer :  더 친해지다",
+      "occasion [어케이젼] 특별한날, 행사 / 때, 경우, 기회",
+      "on occasion (=sometimes) 가끔, 때때로"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_39",
+    "category": "술집·바",
+    "title": "에피소드",
+    "question": "Tell me about 에피소드.",
+    "en": "A few months ago, I remember bumping into a friend at a pub. I was drinking beer alone when I suddenly heard someone call my name. I turned around and saw my friend I hadn't seen in years. We were both surprised and happy to see each other. We talked for a while and caught up on each other's lives. It was really special because it was totally unexpected and reminded me how small the world can be. I still remember it clearly.",
+    "enSentences": [
+      "A few months ago, I remember bumping into a friend at a pub.",
+      "I was drinking beer alone when I suddenly heard someone call my name.",
+      "I turned around and saw my friend I hadn't seen in years.",
+      "We were both surprised and happy to see each other.",
+      "We talked for a while and caught up on each other's lives.",
+      "It was really special because it was totally unexpected and reminded me how small the world can be.",
+      "I still remember it clearly."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "Turn around : 뒤돌아보다",
+      "Catch up on each other's lives : 서로 근황을 나누다",
+      "Totally unexpected :  전혀 예상하지 못한",
+      "How small the world can be :  세상 참 좁다는 것"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_40",
+    "category": "날씨(돌발)",
+    "title": "우리나라 계절 묘사",
+    "question": "Tell me about 우리나라 계절 묘사.",
+    "en": "Korea has four seasons : spring. Summer,fall, and winter. The weather is very nice in spring and fall. The temperature is very mild. On the other hand, summer is very hot. We have the rainy season and it rains a lot. It's very sticky because it is very humid. Meanwhile, winter is freezing cold. We get a lot of snow in winter.",
+    "enSentences": [
+      "Korea has four seasons : spring. Summer,fall, and winter.",
+      "The weather is very nice in spring and fall.",
+      "The temperature is very mild.",
+      "On the other hand, summer is very hot.",
+      "We have the rainy season and it rains a lot.",
+      "It's very sticky because it is very humid.",
+      "Meanwhile, winter is freezing cold.",
+      "We get a lot of snow in winter."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_41",
+    "category": "날씨(돌발)",
+    "title": "오늘 날씨 묘사",
+    "question": "Tell me about 오늘 날씨 묘사.",
+    "en": "It is winter here in Korea right now. It is very freezing cold. It is getting colder and colder every day. The weather forecast says it's going to snow tomorrow.",
+    "enSentences": [
+      "It is winter here in Korea right now.",
+      "It is very freezing cold.",
+      "It is getting colder and colder every day.",
+      "The weather forecast says it's going to snow tomorrow."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_42",
+    "category": "날씨(돌발)",
+    "title": "날씨 변화 묘사",
+    "question": "Tell me about 날씨 변화 묘사.",
+    "en": "We still have four seasons in Korea. However, spring and fall are getting shorter and shorter. Plus, it is getting hotter in summer. On the other hand, it is getting colder in winter. The winter is also getting longer and longer. So, I think the weather is changing in Korea.",
+    "enSentences": [
+      "We still have four seasons in Korea.",
+      "However, spring and fall are getting shorter and shorter.",
+      "Plus, it is getting hotter in summer.",
+      "On the other hand, it is getting colder in winter.",
+      "The winter is also getting longer and longer.",
+      "So, I think the weather is changing in Korea."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "Five minutes ago, it was very sunny",
+      "There was not a single cloud in the sky",
+      "The weather forecast also said it would be sunny all day",
+      "It's cloudy today.",
+      "I think it's going to rain tonight",
+      "I checked the forecast on the internet",
+      "and it said that the next five day are going to be all rainy",
+      "so, don't forget to get an umbrella"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_43",
+    "category": "핸드폰(돌발)",
+    "title": "휴대폰- 장점",
+    "question": "What's good about your phone? Is it the camera or the big screen? Or does it have some special functions? Can you play a game that is really fun? Please tell me why you like your phone in detail.",
+    "en": "I use my phone every day for many different things. It has a big screen, which makes watching videos and playing games really fun. I also love the camera because it takes very clear and bright pictures. One special function I like is face recognition. It helps me unlock my phone easily. I play a game called Call of Duty, and it's very exciting. I also use my phone to surf the internet, listen to music, and take online classes. That's why I really like my phone.",
+    "enSentences": [
+      "I use my phone every day for many different things.",
+      "It has a big screen, which makes watching videos and playing games really fun.",
+      "I also love the camera because it takes very clear and bright pictures.",
+      "One special function I like is face recognition. It helps me unlock my phone easily.",
+      "I play a game called Call of Duty, and it's very exciting.",
+      "I also use my phone to surf the internet, listen to music, and take online classes.",
+      "That's why I really like my phone."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "recognition : 1. 알아봄, 인식, 2. 인정, 3. 인정, 표창"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_44",
+    "category": "핸드폰(돌발)",
+    "title": "휴대폰-사용목적",
+    "question": "People do various things on their phones. They talk to their friends or family, check what time it is, et cetera. What do you do on your phone? Tell me what you do on your phone besides talking to your friend. What is the main use of your mobile phone?",
+    "en": "I use my phone every day. Other than talking to my friends, I also use it to search for information and check emails. I often listen to music or take online classes on my phone as well. I think the main purpose of my phone is for studying and entertainment. It helps me learn new things and relax at the same time.",
+    "enSentences": [
+      "I use my phone every day.",
+      "Other than talking to my friends, I also use it to search for information and check emails.",
+      "I often listen to music or take online classes on my phone as well.",
+      "I think the main purpose of my phone is for studying and entertainment.",
+      "It helps me learn new things and relax at the same time."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_45",
+    "category": "핸드폰(돌발)",
+    "title": "휴대폰- 처음 사용했던 휴대폰",
+    "question": "When did you start using your phone for the first time? What did your phone look like then? How is your current phone different from the one you used in the past? Are there any changes in functions or appearances? Please tell me in as much detail as possible.",
+    "en": "I got my first phone when I was in middle school. It was a very basic phone, and I could only make calls and send text messages. It was quite bulky and heavy, and it didn't support the internet or any apps. Now, my current phone is light and thin. I can go online, take high quality photos, watch videos, and use all kinds of apps. It's very convenient because I can do almost everything on it, like studying, shopping, or even navigating. So overall, these are the main differences between my first phone and the one I use now.",
+    "enSentences": [
+      "I got my first phone when I was in middle school.",
+      "It was a very basic phone, and I could only make calls and send text messages.",
+      "It was quite bulky and heavy, and it didn't support the internet or any apps.",
+      "Now, my current phone is light and thin.",
+      "I can go online, take high quality photos, watch videos, and use all kinds of apps.",
+      "It's very convenient because I can do almost everything on it, like studying, shopping, or even navigating.",
+      "So overall, these are the main differences between my first phone and the one I use now."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_46",
+    "category": "핸드폰(돌발)",
+    "title": "휴대폰 - 사용 중 문제 (기술 사용 중 문제점)",
+    "question": "That's the end of the situation. I’d like to know if you're had any problem with your smartphone. What happened? How did it happen? How did you resolve the problem? Give me all the details.",
+    "en": "I use my phone all day long. Because of that, the battery runs out quite often. One day, my phone died while I was outside. I needed to call someone, but I couldn't because my phone was dead. I didn't have a charger with me. Eventually, I just went back home and checked my phone there. Since then, I always carry a portable charger just in case. It was a small mistake, but I learned an important lesson.",
+    "enSentences": [
+      "I use my phone all day long.",
+      "Because of that, the battery runs out quite often.",
+      "One day, my phone died while I was outside.",
+      "I needed to call someone, but I couldn't because my phone was dead.",
+      "I didn't have a charger with me.",
+      "Eventually, I just went back home and checked my phone there.",
+      "Since then, I always carry a portable charger just in case.",
+      "It was a small mistake, but I learned an important lesson."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_47",
+    "category": "핸드폰(돌발)",
+    "title": "롤풀레이 스마트폰-친구가 스마트폰을 구매하는 상황에서 새로운 기능에 대해 질문하기",
+    "question": "I'd like to give you a situation and ask you to act it out. Imagine a friend of yours has recently bought a newer version of your phone. You want to find out aobut its new features. Call your friend and ask three or four questions about the phone.",
+    "en": "Hey, I heard you got the new version of the phone we both like! I'm thinking of getting it too, so I wanted to ask you a few questions. First, how's the camera? Is it better than the old one? And what about the battery life? Does it last longer than before? Also, is there any new feature that you really like or find useful? Oh, one more thing-how's the screen size? Did it get any bigger? Thanks! That really helps. Maybe we can meet soon so I can try it out!",
+    "enSentences": [
+      "Hey, I heard you got the new version of the phone we both like!",
+      "I'm thinking of getting it too, so I wanted to ask you a few questions.",
+      "First, how's the camera? Is it better than the old one?",
+      "And what about the battery life? Does it last longer than before?",
+      "Also, is there any new feature that you really like or find useful?",
+      "Oh, one more thing-how's the screen size? Did it get any bigger?",
+      "Thanks! That really helps. Maybe we can meet soon so I can try it out!"
+    ],
+    "koSentences": [],
+    "vocab": [
+      "I'm thinking of ~ing: ~ 할까 생각중이야",
+      "find A B : A를 B하다고 느끼다. (ex, find it useful)",
+      "what about + 명사/동명사 : 제안 ~은 어때? , 의견 묻기 ~에 대해서는 어떻게 생각해?, 반문, 주의 환기 ~는 어떡할 건데?"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_48",
+    "category": "재활용(돌발)",
+    "title": "우리나라의 재활용 현황 묘사",
+    "question": "Tell me about 우리나라의 재활용 현황 묘사.",
+    "en": "Recycling is a daily routine in Korea. People gather plastics. Bottles, cans, and paper. They take them out to the recycling area. The city collects the recycling once a week. So, I think (that) People recycle very well in Korea.",
+    "enSentences": [
+      "Recycling is a daily routine in Korea.",
+      "People gather plastics. Bottles, cans, and paper.",
+      "They take them out to the recycling area.",
+      "The city collects the recycling once a week.",
+      "So, I think (that) People recycle very well in Korea."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_49",
+    "category": "재활용(돌발)",
+    "title": "개인적으로 재활용하는 방법",
+    "question": "Tell me about 개인적으로 재활용하는 방법.",
+    "en": "I have a recycling basket at home. I gather plastics. Bottles, cans, and paper there. And then, I take them out once or twice a week. I think (that) Recycling is good for the environment. We can produce less garbage. Plus, we can reuse our resources.",
+    "enSentences": [
+      "I have a recycling basket at home.",
+      "I gather plastics. Bottles, cans, and paper there.",
+      "And then, I take them out once or twice a week.",
+      "I think (that) Recycling is good for the environment.",
+      "We can produce less garbage.",
+      "Plus, we can reuse our resources."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_50",
+    "category": "재활용(돌발)",
+    "title": "재활용 관련 에피소드",
+    "question": "Tell me about 재활용 관련 에피소드.",
+    "en": "I remember taking out the recycling recently. However, some leftover milk from a bottle leaked. My hands became dirty and sticky. I had to wash my hands. So, this is the incident I remember I had while I was recycling.",
+    "enSentences": [
+      "I remember taking out the recycling recently.",
+      "However, some leftover milk from a bottle leaked.",
+      "My hands became dirty and sticky.",
+      "I had to wash my hands.",
+      "So, this is the incident I remember I had while I was recycling."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "+ some leftover",
+      "juice from a bottle leaked"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_51",
+    "category": "호텔(롤플레이)",
+    "title": "호텔 - 우리나라의 호텔",
+    "question": "Describee hotels in your country. What do they look like? How are they different from hotels in other countries? Where are they mostly located? Tell me everything about hotels in your country.",
+    "en": "There are many hotels in my country, and most of them look modern and follow Western-styles designs. Some are part of big international chains, while others are smaller, local hotels. Most hotels are located in big cities or near popular tourist attractions. In cities, hotels are usually close to public transportation like subway stations or bus stops. Because of the convenient location, these hotels can be more expensive. Many hotels have great views and nice facilities such as swimming pools, spas, or restaurants. Overall, hotels in my country are clean, comfortable, and good for both locals and tourists.",
+    "enSentences": [
+      "There are many hotels in my country, and most of them look modern and follow Western-styles designs.",
+      "Some are part of big international chains, while others are smaller, local hotels.",
+      "Most hotels are located in big cities or near popular tourist attractions.",
+      "In cities, hotels are usually close to public transportation like subway stations or bus stops.",
+      "Because of the convenient location, these hotels can be more expensive.",
+      "Many hotels have great views and nice facilities such as swimming pools, spas, or restaurants.",
+      "Overall, hotels in my country are clean, comfortable, and good for both locals and tourists."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "numerous : 많은",
+      "to talk about : ~에 대해 말하자면",
+      "tourist attractions : 관광 명소, 관광지",
+      "practical option : 실용적인 선택",
+      "access to : ~로의 접근성",
+      "distinguishing : 뚜렸한, 구별되는",
+      "convenient [ken'vi:nient] 1. 편리한, 간편한, 2. ~가까운",
+      "while : 반면에"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_52",
+    "category": "호텔(롤플레이)",
+    "title": "호텔 - 호텔에서 주로 하는 일",
+    "question": "I believe people go to hotels for various purposes. Some people relax, while others are there for business. What do you do? What kind of activities are available? Give me all the details.",
+    "en": "I think many people go to hotels for different reasons, like resting or working. When I stay at a hotel, I usually want to relax and enjoy the facilities. I often use the swimming pool and the spa if they are available. I also like trying delicious food at the hotel restaurant. Sometimes, I stay at a hotel for business, like attending a meeting or a conference. In that case, I use the Wi-Fi and meeting rooms for work. So, depending on the reason for my trip, I try to enjoy both relaxing and fun activities.",
+    "enSentences": [
+      "I think many people go to hotels for different reasons, like resting or working.",
+      "When I stay at a hotel, I usually want to relax and enjoy the facilities.",
+      "I often use the swimming pool and the spa if they are available.",
+      "I also like trying delicious food at the hotel restaurant.",
+      "Sometimes, I stay at a hotel for business, like attending a meeting or a conference.",
+      "In that case, I use the Wi-Fi and meeting rooms for work.",
+      "So, depending on the reason for my trip, I try to enjoy both relaxing and fun activities."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_53",
+    "category": "호텔(롤플레이)",
+    "title": "롤플레잉 - 물건 분실",
+    "question": "There is a problem I need you to resolve. You left your bag in a taxi on your way back to the hotel. Call the taxi company and explain your situation to the manager and ask him or her to look for it.",
+    "en": "Hello, this is Lee. I'm currently staying at Plaza Hotel. I took one of your taxis earlier today, and I accidentally left my bag in the car. It was around 3 p.m., and the driver dropped me off at my hotel. My bag is a black backpack, and it has a name tag on it with information. Could you please check if the driver found it? I'd really appreciate your help with this. You can reach me on my phone or contact the hotel front desk. Thank you very much for your time and help.",
+    "enSentences": [
+      "Hello, this is Lee. I'm currently staying at Plaza Hotel.",
+      "I took one of your taxis earlier today, and I accidentally left my bag in the car.",
+      "It was around 3 p.m., and the driver dropped me off at my hotel.",
+      "My bag is a black backpack, and it has a name tag on it with information.",
+      "Could you please check if the driver found it?",
+      "I'd really appreciate your help with this.",
+      "You can reach me on my phone or contact the hotel front desk.",
+      "Thank you very much for your time and help."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "I accidentally left my bag : 실수로 두고 내렸어요",
+      "appreciate : 1. 진가를 알아보다(인정하다), 2. 고마워하다, 환영하다. 3.인식하다(realize)"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_54",
+    "category": "호텔(롤플레이)",
+    "title": "롤플레잉 - 호텔주변 할일에 대해 질문하기",
+    "question": "I'd like to give you a situation and act it out. Imagine you are staying at a hotel. Go up to the receptionist and ask him or her three to four questions about things to do around the hotel.",
+    "en": "Hello!, I just checked in, and I'd like to know more about the area. Are there any good restaurants or cafes nearby that you recommend? Can you suggest any tourist attractions within walking distance from here? Is there a local market or shopping area close to the hotel? I'm also looking for parks or quite places when I can relax. What do you recommend to see or do during my stay?",
+    "enSentences": [
+      "Hello!, I just checked in, and I'd like to know more about the area.",
+      "Are there any good restaurants or cafes nearby that you recommend?",
+      "Can you suggest any tourist attractions within walking distance from here?",
+      "Is there a local market or shopping area close to the hotel?",
+      "I'm also looking for parks or quite places when I can relax.",
+      "What do you recommend to see or do during my stay?"
+    ],
+    "koSentences": [],
+    "vocab": [
+      "I'd like to : ~하고 싶다.",
+      "act it out (act out) : ~을 연기하다, 상황극을 하다.",
+      "go up to : ~에게 다가가다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_55",
+    "category": "호텔(롤플레이)",
+    "title": "롤플레잉 - 국내여행 중에 또는 해변에서 기억에 남는 에피소드, 물건분실",
+    "question": "That's the end of the situation. Have you ever had an experience where you left your belongins somewhere? What was it? When did it happen? What did you do to get it back? Please tell me everything you did in order to resolve the problem. Tell me about the most memorable experience you had while you were traveling in your childhood. What exactly happened? When did it happen? tell me in detail from the beginning to the end. Have you ever had any memorable experiences while staying at a hotel? What happened? When was it? Who were you with? What made the experience so memorable? Tell me everything from the beginning to the end.",
+    "en": "Last year, I traveled to Busan and stayed at a hotel near Haeundae Beach. After checking out, I realized that I had left my tablet on the desk. I called the hotel right away and told them my room number and what I had lost. They found it and kept it at the front desk for me. I went back to hotel, showed my ID, and got it back safely. I was very thankful and learned to check the room carefully next time.",
+    "enSentences": [
+      "Last year, I traveled to Busan and stayed at a hotel near Haeundae Beach.",
+      "After checking out, I realized that I had left my tablet on the desk.",
+      "I called the hotel right away and told them my room number and what I had lost.",
+      "They found it and kept it at the front desk for me.",
+      "I went back to hotel, showed my ID, and got it back safely.",
+      "I was very thankful and learned to check the room carefully next time."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "thanksful : 고맙게 생각하는, 감사하는",
+      "right away : 바로, 즉시"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_56",
+    "category": "호텔(롤플레이)",
+    "title": "롤플레잉 - 호텔 체크인",
+    "question": "Tell me about 롤플레잉 - 호텔 체크인.",
+    "en": "Hi, I have a reservation under Sunuk Lee I booked a room for two night starting today. Also, if possible, I'd prefer a non-smoking room. I'm sensitive to somke. I was wondering if breakfast is included in my reservation. And what time is it served? What time is check-out? I'm really looking forward to my stay!",
+    "enSentences": [
+      "Hi, I have a reservation under Sunuk Lee",
+      "I booked a room for two night starting today.",
+      "Also, if possible, I'd prefer a non-smoking room. I'm sensitive to somke.",
+      "I was wondering if breakfast is included in my reservation.",
+      "And what time is it served?",
+      "What time is check-out?",
+      "I'm really looking forward to my stay!"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_57",
+    "category": "약속(롤플레이)",
+    "title": "약속(롤플레이) 질문",
+    "question": "I'd like to give you a situation and ask you to act it out. In your neighborhood, a new gym has recently opened. Call the gym and ask three to four questions about the gym.",
+    "en": "Hi, I'm calling to ask a few questions about your new gym. First, how much is the membership, and do offer monthly or yearly plans? Second, what kind of equipment do you have, like weights or cardio machines? Also, do you offer group classes such as yoga or spinning? Are those classes included in the membership fee? Lastly, what are your hours of operation?",
+    "enSentences": [
+      "Hi, I'm calling to ask a few questions about your new gym.",
+      "First, how much is the membership, and do offer monthly or yearly plans?",
+      "Second, what kind of equipment do you have, like weights or cardio machines?",
+      "Also, do you offer group classes such as yoga or spinning?",
+      "Are those classes included in the membership fee?",
+      "Lastly, what are your hours of operation?"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_58",
+    "category": "약속(롤플레이)",
+    "title": "어렸을 때 예약 경험",
+    "question": "There is a problem I need you to resolve. You were supposed to go to the gym with your friend, but something came up at the last minute. Call your friend, explain the situation and provide two to three alternatives.",
+    "en": "Hi, it's me. I'm really sorry, but something just came up and I won't be able to go to the gym with you today. I have a last-minute meeting at work that I can't miss. But how about going tomorrow instead, maybe around the same time? If that doesn't work, we could try this-weekend-Saturday or Sunday afternoon. Or, if you want, I can meet you later this evening, just a bit later than we planned. Again, I'm really sorry for the change. Let me know what works best for you!",
+    "enSentences": [
+      "Hi, it's me. I'm really sorry, but something just came up and I won't be able to go to the gym with you today.",
+      "I have a last-minute meeting at work that I can't miss.",
+      "But how about going tomorrow instead, maybe around the same time?",
+      "If that doesn't work, we could try this-weekend-Saturday or Sunday afternoon.",
+      "Or, if you want, I can meet you later this evening, just a bit later than we planned.",
+      "Again, I'm really sorry for the change. Let me know what works best for you!"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_59",
+    "category": "약속(롤플레이)",
+    "title": "예약 관련 에피소드, 해결방법",
+    "question": "That's the end of the situation. Have you ever had an experience where you had to cancel on your friend? Why did it happen? How did you react to it? When did it happen? Tell me in detail from the beginning to the end.",
+    "en": "Yes, I have had to cancel plans with a friend before. It happened about six months ago. I was supposed to meet my friend for dinner, but I suddenly got sick that day. At first, I felt really bad because I didn't want to disappoint my friend. So, I immediately called her to explain the situation and apologized sincerely. I suggested rescheduling our dinner to the next weekend instead. Thankfully, she understood, and we had a great time when we finally met.",
+    "enSentences": [
+      "Yes, I have had to cancel plans with a friend before.",
+      "It happened about six months ago. I was supposed to meet my friend for dinner, but I suddenly got sick that day.",
+      "At first, I felt really bad because I didn't want to disappoint my friend.",
+      "So, I immediately called her to explain the situation and apologized sincerely.",
+      "I suggested rescheduling our dinner to the next weekend instead.",
+      "Thankfully, she understood, and we had a great time when we finally met."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_60",
+    "category": "예약(롤플레이)",
+    "title": "어렸을 때 예약 경험",
+    "question": "Tell me about 어렸을 때 예약 경험.",
+    "en": "I made an appointment at the hair salon when I was kid. I needed to get a haircut. First, they shampooed my hair. Next, they cut my hair. And then, they shampooed my hair again and dried my hair. They did a good job. I was happy with the new look.",
+    "enSentences": [
+      "I made an appointment at the hair salon when I was kid.",
+      "I needed to get a haircut.",
+      "First, they shampooed my hair.",
+      "Next, they cut my hair.",
+      "And then, they shampooed my hair again and dried my hair.",
+      "They did a good job.",
+      "I was happy with the new look."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_61",
+    "category": "예약(롤플레이)",
+    "title": "예약 관련 에피소드, 해결방법",
+    "question": "Tell me about 예약 관련 에피소드, 해결방법.",
+    "en": "I made an appointment at the hair salon recently. However, something came up suddenly. I couldn't make it to my appointment. I called and told them that I couldn't go. Eventually, I made a new appointment and I went the next day.",
+    "enSentences": [
+      "I made an appointment at the hair salon recently.",
+      "However, something came up suddenly.",
+      "I couldn't make it to my appointment.",
+      "I called and told them that I couldn't go.",
+      "Eventually, I made a new appointment and I went the next day."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_62",
+    "category": "은행(돌발)",
+    "title": "본인이 가는 은행 묘사",
+    "question": "Tell me about 본인이 가는 은행 묘사.",
+    "en": "There are tons of banks in Korea. They are everywhere these days. I go to a bank near my home. It is a branch of a major commercial bank. There are ATMs outside. You can get cash there. So, this is what the bank I go to looks like.",
+    "enSentences": [
+      "There are tons of banks in Korea.",
+      "They are everywhere these days.",
+      "I go to a bank near my home.",
+      "It is a branch of a major commercial bank.",
+      "There are ATMs outside.",
+      "You can get cash there.",
+      "So, this is what the bank I go to looks like."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_63",
+    "category": "은행(돌발)",
+    "title": "은행에 가서 하는 업무",
+    "question": "Tell me about 은행에 가서 하는 업무.",
+    "en": "When I go to the bank, I first pull out a number. I sit down on the sofa and wait for my turn. I sometimes open or close an account. I sometimes check my balance or make wire transfers. I sometimes deposit or withdraw money or exchange foreign currency The people at the bank are very friendly and helpful. So, these are the things I do when I go to the bank.",
+    "enSentences": [
+      "When I go to the bank, I first pull out a number.",
+      "I sit down on the sofa and wait for my turn.",
+      "I sometimes open or close an account.",
+      "I sometimes check my balance or make wire transfers.",
+      "I sometimes deposit or withdraw money or exchange foreign currency",
+      "The people at the bank are very friendly and helpful.",
+      "So, these are the things I do when I go to the bank."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_64",
+    "category": "은행(돌발)",
+    "title": "에피소드",
+    "question": "Tell me about 에피소드.",
+    "en": "A few months ago, I remember when I bumped into a friend at a bank. I was pulling out a number when I suddenly heard someone call my name. I turned around and saw one of my friend I hadn't seen in years. We were both surprised and happy. We talked for a while and caught up on each other's lives. It was really special because it was totally unexpected and reminded me how small the world can be. I still remember it clearly.",
+    "enSentences": [
+      "A few months ago, I remember when I bumped into a friend at a bank.",
+      "I was pulling out a number when I suddenly heard someone call my name.",
+      "I turned around and saw one of my friend I hadn't seen in years.",
+      "We were both surprised and happy.",
+      "We talked for a while and caught up on each other's lives.",
+      "It was really special because it was totally unexpected and reminded me how small the world can be.",
+      "I still remember it clearly."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_65",
+    "category": "은행(돌발)",
+    "title": "어렸을 때 은행과 지금 은행과의 비교",
+    "question": "Tell me about 어렸을 때 은행과 지금 은행과의 비교.",
+    "en": "When I was a kid, I had to always go to the bank. But now, I don't have to do that. I can do mobile banking. It's very convenient because I don't have to go to the bank. I can do banking anytime I want. So, the biggest change is online banking",
+    "enSentences": [
+      "When I was a kid, I had to always go to the bank.",
+      "But now, I don't have to do that.",
+      "I can do mobile banking.",
+      "It's very convenient because I don't have to go to the bank.",
+      "I can do banking anytime I want.",
+      "So, the biggest change is online banking"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_66",
+    "category": "음식점(돌발)",
+    "title": "본인이 자주 가는 보편적인 음식점 묘사 - 고깃집",
+    "question": "Tell me about 본인이 자주 가는 보편적인 음식점 묘사 - 고깃집.",
+    "en": "There are tons of barbeque restaurants in Korea. They are everywhere these days. They serve various types of meat. At these restaurants, customers cook the food themselves They grill the meat on the grill. I think barbeque places are the most typical types of restaurants in Korea. I'm a regular there. I go there once or twice a month. So, this is what restaurant I go to look like.",
+    "enSentences": [
+      "There are tons of barbeque restaurants in Korea.",
+      "They are everywhere these days.",
+      "They serve various types of meat.",
+      "At these restaurants, customers cook the food themselves",
+      "They grill the meat on the grill.",
+      "I think barbeque places are the most typical types of restaurants in Korea.",
+      "I'm a regular there. I go there once or twice a month.",
+      "So, this is what restaurant I go to look like."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_67",
+    "category": "음식점(돌발)",
+    "title": "최근에 간 음식점에서 한 일 - 고깃집",
+    "question": "Tell me about 최근에 간 음식점에서 한 일 - 고깃집.",
+    "en": "I had a gathering with my friends recently. We went to a good barbeque restaurant. The food tasted amazing that day because I was starving. The meat was so juicy and tender. We had the meat with some side dishes. Plus, we drank a little while having the meal. It was a very pleasant dinner.",
+    "enSentences": [
+      "I had a gathering with my friends recently.",
+      "We went to a good barbeque restaurant.",
+      "The food tasted amazing that day because I was starving.",
+      "The meat was so juicy and tender.",
+      "We had the meat with some side dishes.",
+      "Plus, we drank a little while having the meal.",
+      "It was a very pleasant dinner."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_68",
+    "category": "음식점(돌발)",
+    "title": "에피소드",
+    "question": "Tell me about 에피소드.",
+    "en": "A few months ago, I remember when I bumped into a friend at the restaurant. I was eating a barbeque with my family when I suddenly heard someone call my name. I turned around and saw one of my friend I hadn't seen in years. We were both surprised and happy. We talked for a while and caught up on each other's lives. It was really special because it was totally unexpected and reminded me how small the world can be. I still remember it clearly.",
+    "enSentences": [
+      "A few months ago, I remember when I bumped into a friend at the restaurant.",
+      "I was eating a barbeque with my family when I suddenly heard someone call my name.",
+      "I turned around and saw one of my friend I hadn't seen in years.",
+      "We were both surprised and happy.",
+      "We talked for a while and caught up on each other's lives.",
+      "It was really special because it was totally unexpected and reminded me how small the world can be.",
+      "I still remember it clearly."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_69",
+    "category": "음식점(돌발)",
+    "title": "어렸을 때 가던 음식점 묘사 - 치킨집",
+    "question": "Tell me about 어렸을 때 가던 음식점 묘사 - 치킨집.",
+    "en": "When I was a kid, I used to go to a fried chicken place. The chicken tasted amazing there. It was so crispy and crunchy. I always ordered the half-and-halft menu. The pickled radish side dish was very tasty. I had the chicken with some coke.",
+    "enSentences": [
+      "When I was a kid, I used to go to a fried chicken place.",
+      "The chicken tasted amazing there.",
+      "It was so crispy and crunchy.",
+      "I always ordered the half-and-halft menu.",
+      "The pickled radish side dish was very tasty.",
+      "I had the chicken with some coke."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "It went very well with the chicken.",
+      "I can still remember how good the food was.",
+      "So, this is the restaurant I used to go to when I was a kid."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_70",
+    "category": "연휴·휴일(돌발)",
+    "title": "휴일 - 우리나라의 유명한 연휴/휴일",
+    "question": "Tell me about the most popular holidays in your country. What do people in your country do on those days? Tell me in as much detail as possible.",
+    "en": "In my country, there are many holidays, but two of them are the most important. One is 설날, which is like New Year's Day. The other is 추석, which is like Thanksgiving. These holidays last more than three days. People visit their families and spend time together. They prepare food for ancestral rites, play traditional games, and talk with each other. Some people travel during these holidays, but most people still enjoy them as family time.",
+    "enSentences": [
+      "In my country, there are many holidays, but two of them are the most important.",
+      "One is 설날, which is like New Year's Day.",
+      "The other is 추석, which is like Thanksgiving.",
+      "These holidays last more than three days.",
+      "People visit their families and spend time together.",
+      "They prepare food for ancestral rites, play traditional games, and talk with each other.",
+      "Some people travel during these holidays, but most people still enjoy them as family time."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "be considered : ~로 여겨지다",
+      "differ : 다르다.",
+      "take advantage of : ~을 이용하다.",
+      "be similar to : ~와 유사하다.",
+      "ancestral rite : 제사",
+      "whereas : 반면에",
+      "spend quality time : 오붓한 시간을 보내다."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_71",
+    "category": "연휴·휴일(돌발)",
+    "title": "휴일 - 연휴 중 기억에 남았던 일",
+    "question": "Tell me about your most memorable event  that happened during the holidays. What happened?",
+    "en": "The most memorable holiday event of my life was New Year's Day a few years ago. My family and I went to the East Sea to see the sunrise. There was Heavy traffic, and it was very cold, so we stayed in the car overnight with blankets. In the morning, we found a good spot, watched the sunrise, made wishes. Even though it was freezing cold, it was a very special and meaningful experience.",
+    "enSentences": [
+      "The most memorable holiday event of my life was New Year's Day a few years ago.",
+      "My family and I went to the East Sea to see the sunrise.",
+      "There was Heavy traffic, and it was very cold, so we stayed in the car overnight with blankets.",
+      "In the morning, we found a good spot, watched the sunrise, made wishes.",
+      "Even though it was freezing cold, it was a very special and meaningful experience."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "leave for : ~로 떠나다",
+      "meaningful : 의미 있는",
+      "reflect on : ~를 되돌아보다",
+      "New Year's resolution : 새해 결심",
+      "remember ~ ing : ~했던 것을 기억하다",
+      "make a wish : 소원을 빌다.",
+      "before the break of dawn : 동이 틀 무렵에, 동이 트기 직전에",
+      "freezing cold : 매우 추운",
+      "be worth the hassle : 번거로움을 감수할 가치가 있다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_72",
+    "category": "건강(돌발)",
+    "title": "본인이 아는 건강한 사람 습관 묘사",
+    "question": "Tell me about 본인이 아는 건강한 사람 습관 묘사.",
+    "en": "I have a friend who is very healthy. She tries to eat healthy food. She tries no to eat unhealthy food such as junk food. Also, she tries to exercise often. Plus, my friend tries to stay positive all the time. So, these are the things that make my friend healthy.",
+    "enSentences": [
+      "I have a friend who is very healthy.",
+      "She tries to eat healthy food.",
+      "She tries no to eat unhealthy food such as junk food.",
+      "Also, she tries to exercise often.",
+      "Plus, my friend tries to stay positive all the time.",
+      "So, these are the things that make my friend healthy."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "She tries to take walks or ride bikes",
+      "+ Plus, she tries to",
+      "+ go hiking/swimming often.",
+      "+ Next, she tries to",
+      "+ go to the gym often.",
+      "+ Also, she tries to",
+      "+ play tennis often."
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_73",
+    "category": "건강(돌발)",
+    "title": "본인이 건강을 위해 생활방식에 변화를 준 경험.",
+    "question": "Tell me about 본인이 건강을 위해 생활방식에 변화를 준 경험..",
+    "en": "To stay healthy. I tried to exercise often. I tried to take walks or go hiking/swimming. I tired to get some exercise at the park. Plus, I tried to eat properly. I tried to eat healthy food such as veggies or fruits. I tried not to eat too late. Plus, I tried not to drink too much. So, there are the changes I made to stay healthy.",
+    "enSentences": [
+      "To stay healthy. I tried to exercise often.",
+      "I tried to take walks or go hiking/swimming.",
+      "I tired to get some exercise at the park.",
+      "Plus, I tried to eat properly.",
+      "I tried to eat healthy food such as veggies or fruits.",
+      "I tried not to eat too late.",
+      "Plus, I tried not to drink too much.",
+      "So, there are the changes I made to stay healthy."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_74",
+    "category": "건강(돌발)",
+    "title": "본인이 건강을 위해서 했던 일, 구체적인 효과 설명",
+    "question": "Tell me about 본인이 건강을 위해서 했던 일, 구체적인 효과 설명.",
+    "en": "To stay healthy, I tried to eat healthy food. I tried to eat a lot of fruits. I ate plenty of apples and oranges. Fruits have tons of vitamins in them. I felt very healthy. Also, I tried to eat a lot of veggies. Veggies are rich in fiber. They also contain a lot of minerals. In the end, I became healthier and lost some weight.",
+    "enSentences": [
+      "To stay healthy, I tried to eat healthy food.",
+      "I tried to eat a lot of fruits.",
+      "I ate plenty of apples and oranges.",
+      "Fruits have tons of vitamins in them.",
+      "I felt very healthy.",
+      "Also, I tried to eat a lot of veggies.",
+      "Veggies are rich in fiber.",
+      "They also contain a lot of minerals.",
+      "In the end, I became healthier and lost some weight."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_75",
+    "category": "음식(돌발)",
+    "title": "건강식 묘사, 건강에 좋은 이유",
+    "question": "Tell me about 건강식 묘사, 건강에 좋은 이유.",
+    "en": "Veggies and fruits are good for our health. Fruits have tons of vitamins in them Veggies are rich in fiber. They also contain a lot of minerals. Also, drinking a lot of water is good for our health. So, these are the types of food that are healty for us.",
+    "enSentences": [
+      "Veggies and fruits are good for our health.",
+      "Fruits have tons of vitamins in them",
+      "Veggies are rich in fiber.",
+      "They also contain a lot of minerals.",
+      "Also, drinking a lot of water is good for our health.",
+      "So, these are the types of food that are healty for us."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_76",
+    "category": "음식(돌발)",
+    "title": "건강식을 처음 접해보게 된 계기, 취향 변화",
+    "question": "Tell me about 건강식을 처음 접해보게 된 계기, 취향 변화.",
+    "en": "When I was a kid, my mom used to make me eat healthy food. She made me eat veggies very often. Also, she made me drink milk every day. As I get older, I try to eat healthy myself. Plus, I try no to eat unhealthy food such as junk food. I think you are what you eat.",
+    "enSentences": [
+      "When I was a kid, my mom used to make me eat healthy food.",
+      "She made me eat veggies very often.",
+      "Also, she made me drink milk every day.",
+      "As I get older, I try to eat healthy myself.",
+      "Plus, I try no to eat unhealthy food such as junk food.",
+      "I think you are what you eat."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_77",
+    "category": "음식(돌발)",
+    "title": "건강식을 먹은 경험 묘사",
+    "question": "Tell me about 건강식을 먹은 경험 묘사.",
+    "en": "Korean kimchi is very healthy. Kimchi is rich in vitamins and fiber. It can strengthen our immune system. I eat kimchi every single day. I always eat it when I have meals. Once again, Korean kimchi is very healthy.",
+    "enSentences": [
+      "Korean kimchi is very healthy.",
+      "Kimchi is rich in vitamins and fiber.",
+      "It can strengthen our immune system.",
+      "I eat kimchi every single day.",
+      "I always eat it when I have meals.",
+      "Once again, Korean kimchi is very healthy."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_78",
+    "category": "SNS(돌발)",
+    "title": "본인이 가장 좋아하는 SNS 사이트 묘사",
+    "question": "Tell me about 본인이 가장 좋아하는 SNS 사이트 묘사.",
+    "en": "My favorite social networking site is Instagram. There are many pictures and video clips on Instagram. so, I can get a lot of information Also, I can keep in touch with my friends. Plus, I can get access to the internet on my phone. So, I can read postings when I'm on the move. So, Instagram is my favorite social media.",
+    "enSentences": [
+      "My favorite social networking site is Instagram.",
+      "There are many pictures and video clips on Instagram. so, I can get a lot of information",
+      "Also, I can keep in touch with my friends.",
+      "Plus, I can get access to the internet on my phone. So, I can read postings when I'm on the move.",
+      "So, Instagram is my favorite social media."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_79",
+    "category": "SNS(돌발)",
+    "title": "본인이 SNS 사이트에서 주로 하는 것들",
+    "question": "Tell me about 본인이 SNS 사이트에서 주로 하는 것들.",
+    "en": "I like to post pictures on Instagram. So, I leave a short message about the picture very often. Sometimes, I watch a video clips and pictures. So, these are the things I do on social media.",
+    "enSentences": [
+      "I like to post pictures on Instagram.",
+      "So, I leave a short message about the picture very often.",
+      "Sometimes, I watch a video clips and pictures.",
+      "So, these are the things I do on social media."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_80",
+    "category": "SNS(돌발)",
+    "title": "지금 쓰고 있는 SNS 사이트를 시작하게 된 계기",
+    "question": "Tell me about 지금 쓰고 있는 SNS 사이트를 시작하게 된 계기.",
+    "en": "I started to use Instagram because of my friends. Many of my friends were using the site. So, I decided to use it too. I wanted to get various types of information. So, this is why I started Instagram.",
+    "enSentences": [
+      "I started to use Instagram because of my friends.",
+      "Many of my friends were using the site.",
+      "So, I decided to use it too.",
+      "I wanted to get various types of information.",
+      "So, this is why I started Instagram."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_81",
+    "category": "인터넷(돌발)",
+    "title": "인터넷 - 인터넷을 사용하는 이유",
+    "question": "People use the internet for various purposes, What do people in your country use the internet for? Are there any benefits to using the internet? What is the main purpose of using the internet?",
+    "en": "People in my country use the internet for many different purposes. Most people use it to search for information, watch videos, and use social media. These days, many people also shop online or use banking services thorugh mobile apps. One big benefit of using the internet is that is saves time. You can find what you need quickly and do thing more conveniently. I think the main purpose of using the internet is communication and getting information. People can stay connected with friends and family, and also stay up to date with news and trends.",
+    "enSentences": [
+      "People in my country use the internet for many different purposes.",
+      "Most people use it to search for information, watch videos, and use social media.",
+      "These days, many people also shop online or use banking services thorugh mobile apps.",
+      "One big benefit of using the internet is that is saves time.",
+      "You can find what you need quickly and do thing more conveniently.",
+      "I think the main purpose of using the internet is communication and getting information.",
+      "People can stay connected with friends and family, and also stay up to date with news and trends."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_82",
+    "category": "인터넷(돌발)",
+    "title": "인터넷 -AVA에게 좋아하는 웹 사이트 질문하기",
+    "question": "I also like surfing the web. Ask me three to four questions about my favorite website.",
+    "en": "Hi AVA, As a heavy internet user, I would like to ask you a few questions about your favorite website. First, can you tell me what kind of website it is? My second question is: why is that website is your favorite. Lastly, can you describe what you do on that website and how often you visit the website? Thanks for your time!",
+    "enSentences": [
+      "Hi AVA, As a heavy internet user, I would like to ask you a few questions about your favorite website.",
+      "First, can you tell me what kind of website it is?",
+      "My second question is: why is that website is your favorite.",
+      "Lastly, can you describe what you do on that website and how often you visit the website?",
+      "Thanks for your time!"
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_83",
+    "category": "약속(돌발)",
+    "title": "돌발 - 약속 - 약속장소",
+    "question": "Tell me about 돌발 - 약속 - 약속장소.",
+    "en": "I usually go to the hospital or clinic for health appointments. For work, I often go to my office or meet clients at cafes or meeting rooms. I like places that are quiet and easy to find. I prefer locations near my office or home, so I don't waste time. It's important for me to feel comfortable and be on time.",
+    "enSentences": [
+      "I usually go to the hospital or clinic for health appointments.",
+      "For work, I often go to my office or meet clients at cafes or meeting rooms.",
+      "I like places that are quiet and easy to find.",
+      "I prefer locations near my office or home, so I don't waste time.",
+      "It's important for me to feel comfortable and be on time."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_84",
+    "category": "약속(돌발)",
+    "title": "돌발 - 약속 - 일반적인 약속",
+    "question": "Tell me about 돌발 - 약속 - 일반적인 약속.",
+    "en": "I usually have work appointments during the week. I often meet my team members or clients to talk about projects. These meetings are usually at the office or online. I also have appointments with my manager once a week to give updates. Sometimes, I have medical appointments, like a dental checkup, about once every few months. I try to plan all my appointments in advance, so I don't miss anything.",
+    "enSentences": [
+      "I usually have work appointments during the week.",
+      "I often meet my team members or clients to talk about projects.",
+      "These meetings are usually at the office or online.",
+      "I also have appointments with my manager once a week to give updates.",
+      "Sometimes, I have medical appointments, like a dental checkup, about once every few months.",
+      "I try to plan all my appointments in advance, so I don't miss anything."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_85",
+    "category": "약속(돌발)",
+    "title": "돌발 - 약속 - 어렸을때 있었던 약속 중 기억에 남는 경험",
+    "question": "Tell me about 돌발 - 약속 - 어렸을때 있었던 약속 중 기억에 남는 경험.",
+    "en": "One unforgettable appointment in my youth was a meeting with my best friend. We planned to watch a movie together on the weekend. I was really excited, so I got ready early. But on the way, there was heavy traffic. I was stuck on the bus for a long time and couldn't move. I texted my friend to say I would be late. I arrived at the theater 30 minutes late, and the movie had already started. I felt very bad, but my friend waited for me and smiled. After the movie, we had dinner and laughed a lot. I was special because I realized how patient and kind my friend was I'll never forget that day.",
+    "enSentences": [
+      "One unforgettable appointment in my youth was a meeting with my best friend.",
+      "We planned to watch a movie together on the weekend.",
+      "I was really excited, so I got ready early.",
+      "But on the way, there was heavy traffic.",
+      "I was stuck on the bus for a long time and couldn't move.",
+      "I texted my friend to say I would be late.",
+      "I arrived at the theater 30 minutes late, and the movie had already started.",
+      "I felt very bad, but my friend waited for me and smiled.",
+      "After the movie, we had dinner and laughed a lot.",
+      "I was special because I realized how patient and kind my friend was",
+      "I'll never forget that day."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_86",
+    "category": "교통수단(롤플레이)",
+    "title": "롤플레잉 - 차막혔을 때 문제 해결",
+    "question": "Tell me about 롤플레잉 - 차막혔을 때 문제 해결.",
+    "en": "I am on my way to the restaurant but I have run into a little snag. I am stuck in a serious traffic jam on the road. It looks like there is a major car accident ahead of me. If you'd like, we can reschedule If you don't mind waiting an hour, I would still be happy to meet you at the restaurant.",
+    "enSentences": [
+      "I am on my way to the restaurant but I have run into a little snag.",
+      "I am stuck in a serious traffic jam on the road.",
+      "It looks like there is a major car accident ahead of me.",
+      "If you'd like, we can reschedule",
+      "If you don't mind waiting an hour, I would still be happy to meet you at the restaurant."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_87",
+    "category": "교통수단(롤플레이)",
+    "title": "본인이 자주 이용하는 교통수단",
+    "question": "Tell me about 본인이 자주 이용하는 교통수단.",
+    "en": "I usually take the subway often. I take the subway when I go to school. I can get everywhere on the subway. I don't have driver's license. So, I usually take public transportation to move around.",
+    "enSentences": [
+      "I usually take the subway often.",
+      "I take the subway when I go to school.",
+      "I can get everywhere on the subway.",
+      "I don't have driver's license.",
+      "So, I usually take public transportation to move around."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_88",
+    "category": "교통수단(롤플레이)",
+    "title": "[차가 막힌 경험]",
+    "question": "Tell me about [차가 막힌 경험].",
+    "en": "I remember when I was stuck in traffic jam. There were many cars on the roads. It looked like there was a major car accident ahead of me. I was going to a gathering. However, I arrived at the my destination an hour later. My friends were waiting for me, so I felt I was very happy.",
+    "enSentences": [
+      "I remember when I was stuck in traffic jam.",
+      "There were many cars on the roads.",
+      "It looked like there was a major car accident ahead of me.",
+      "I was going to a gathering.",
+      "However, I arrived at the my destination an hour later.",
+      "My friends were waiting for me, so I felt I was very happy."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  },
+  {
+    "id": "ex_89",
+    "category": "출장",
+    "title": "국내 출장 -주로 출장 가능 장소",
+    "question": "Where do you usually go for business trips? Are they domestic or international? Where do you stay when you go on business trips?",
+    "en": "I go on domestic business trips a few times a year. When I do, I usually visit my customer's offices that are located all throughout the country. And, the distance could vary from close to far away. When I make my visit to a customer that is near my office, I always go straight home after the meeting ends because I sleep better at home. However, if I visit a customer that is far away, I usually spend a night there at an inexpensive inn. Although my company pays for my travel expenses, I don't like spending too much money on lodging.",
+    "enSentences": [
+      "I go on domestic business trips a few times a year.",
+      "When I do, I usually visit my customer's offices that are located all throughout the country.",
+      "And, the distance could vary from close to far away.",
+      "When I make my visit to a customer that is near my office,",
+      "I always go straight home after the meeting ends because I sleep better at home.",
+      "However, if I visit a customer that is far away, I usually spend a night there at an inexpensive inn.",
+      "Although my company pays for my travel expenses, I don't like spending too much money on lodging."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "be located : ~에 위치하다",
+      "all throughout the country : 전국에 걸쳐",
+      "vary : (상황에 따라) 달라지다, 다르다.",
+      "travel expense : 출장비",
+      "make visit : 방문하다",
+      "lodging : 숙박, 숙소",
+      "go straight : 곧장 ~로 가다, 직행하다.",
+      "spend too much money on ~ing : ~에 너무 많은 돈을 쓰다.",
+      "inn : 숙소"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_90",
+    "category": "출장",
+    "title": "국내 출장 - 출장 가기 전 루틴",
+    "question": "Tell me about your routine before you go on business trips. Do you tend to overpack or underpack? Is there something that you always take? Tell me everything.",
+    "en": "The things I do before I go on business trips vary depending on how long the trip will take. Let me tell you my routine for longer trips. The night before, I make a list of things I need to pack. I check the list a few times to make sure I don't forget anything. Then I pack everything on the list, going from top to bottom. Finally, I put my bag by the door so I can just grab it and go in the morning.",
+    "enSentences": [
+      "The things I do before I go on business trips vary depending on how long the trip will take.",
+      "Let me tell you my routine for longer trips.",
+      "The night before, I make a list of things I need to pack.",
+      "I check the list a few times to make sure I don't forget anything.",
+      "Then I pack everything on the list, going from top to bottom.",
+      "Finally, I put my bag by the door so I can just grab it and go in the morning."
+    ],
+    "koSentences": [],
+    "vocab": [
+      "belongings : 소지품",
+      "over and over : 반복해서",
+      "from top to bottom : 처음부터 끝까지",
+      "grab : 부여잡다, 잡아채다"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "ex_91",
+    "category": "출장",
+    "title": "국내 출장 - 마지막 출장 경험",
+    "question": "Tell me about your last business trip. Where did you go? Did you go with anyone? Did you have any free time? What did you do on that business trip? Tell me in detail.",
+    "en": "Let me tell you about the last business trip I took a month ago. I recently went on a business trip to Seoul for a motor show at COEX. I went with a coworker to explore new trends in electric vehicles. We spent the day visiting booths and meeting potential partners. In the evening, we had Korean barbecue in Gangnam and took a short walk. It was a short but productive business trip.",
+    "enSentences": [
+      "Let me tell you about the last business trip I took a month ago.",
+      "I recently went on a business trip to Seoul for a motor show at COEX.",
+      "I went with a coworker to explore new trends in electric vehicles.",
+      "We spent the day visiting booths and meeting potential partners.",
+      "In the evening, we had Korean barbecue in Gangnam and took a short walk.",
+      "It was a short but productive business trip."
+    ],
+    "koSentences": [],
+    "vocab": [],
+    "status": "todo"
+  }
+];
 
-    const STORAGE_KEY = "opic_script_studio_v4";
+    const STORAGE_KEY = "opic_script_studio_v5";
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("opic_script_studio_v3");
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
           return {
             scripts: [...DEFAULT_SCRIPTS],
@@ -1453,7 +3175,7 @@
     }
 
     function getSentencePairs(script) {
-      const enList = splitSentences(script.en || "");
+      const enList = Array.isArray(script.enSentences) && script.enSentences.length > 0 ? script.enSentences : splitSentences(script.en || "");
       const koList = Array.isArray(script.koSentences) ? script.koSentences : [];
       return enList.map((en, idx) => ({
         en,
@@ -2191,13 +3913,14 @@
             target.title = title;
             target.question = question;
             target.en = en;
+            target.enSentences = splitSentences(en);
             target.koSentences = koSentences;
             target.vocab = vocab;
           }
           showToast("수정되었습니다.");
         } else {
           const newId = "s_" + Date.now();
-          state.scripts.unshift({ id: newId, category, title, question, en, koSentences, vocab, status: "todo" });
+          state.scripts.unshift({ id: newId, category, title, question, en, enSentences: splitSentences(en), koSentences, vocab, status: "todo" });
           state.activeId = newId;
           state.activeTopic = "전체";
           singleIndex = 0;
